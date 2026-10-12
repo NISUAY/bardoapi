@@ -26,7 +26,7 @@ function crearVentanaStaff() {
     ventanaStaff.setMenuBarVisibility(false);
 
     // Carga el archivo visual de la administración
-    ventanaStaff.loadFile('src/index.html');
+    ventanaStaff.loadFile('src/biblioteca.html');
 }
 
 app.whenReady().then(() => {

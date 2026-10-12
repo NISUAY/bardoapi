@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bardo Staff - Configurar Instancia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- CAJA CENTRADA DEL FORMULARIO INDEPENDIENTE -->
+    <div class="panel-container standalone-form">
+        
+        <!-- ENCABEZADO PROPIO CON BOTÓN VOLVER -->
+        <header class="panel-header">
+            <div class="header-title-block">
+                <h2 id="titulo-pantalla">Crear Nueva Instancia</h2>
+                <span>Alineación directa con la pizarra virtual</span>
+            </div>
+            <button class="btn-close-modal" id="btn-volver-biblioteca">&larr; VOLVER</button>
+        </header>
+
+        <!-- CUERPO COMPLETÓ DEL FORMULARIO -->
+        <div class="panel-main">
+            
+            <!-- TU IDEA PREMIUM: EL PUENTE DE TRANSPORTACIÓN LOCAL -->
+            <div class="import-shortcut-zone">
+                <span class="import-title">¿Mudar configuración desde tu PC?</span>
+                <button class="btn-steam-gray-import" id="btn-importar-local">
+                    📁 BUSCAR CARPETA DE MINECRAFT (.minecraft)
+                </button>
+            </div>
+
+            <div class="divider-text">o configurar manualmente</div>
+
+            <!-- ENTRADAS -->
+            <div class="form-group">
+                <label for="input-nombre">Nombre de la Instancia</label>
+                <input type="text" id="input-nombre" placeholder="Ej: Mundo Técnico, Torneo PvP..." autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="select-version">Versión de Minecraft</label>
+                <select id="select-version">
+                    <option value="1.21.1">1.21.1 (Última Estable)</option>
+                    <option value="1.20.1">1.20.1 (Recomendada para Mods)</option>
+                    <option value="1.16.5">1.16.5 (Clásica PvP)</option>
+                </select>
+            </div>
+
+            <!-- INTERRUPTOR DESLIZANTE -->
+            <div class="switch-row">
+                <div class="switch-label-block">
+                    <span class="switch-title">Cargador de Mods</span>
+                    <span class="switch-desc">Activa Fabric / Forge para esta instancia</span>
+                </div>
+                <label class="premium-switch">
+                    <input type="checkbox" id="toggle-mods">
+                    <span class="slider-round"></span>
+                </label>
+            </div>
+
+            <!-- RECUADRO OCULTO DE CARGADORES -->
+            <div class="form-group" id="mod-loader-block" style="display: none;">
+                <label for="select-loader">Tipo de Cargador</label>
+                <select id="select-loader">
+                    <option value="fabric">Fabric Loader</option>
+                    <option value="neoforge">NeoForge</option>
+                    <option value="forge">Forge Legacy</option>
+                </select>
+            </div>
+
+            <!-- BOTÓN MÁGICO DE ACCIÓN -->
+            <button class="btn-publicar" id="btn-save">
+                ACTUALIZAR PIZARRA EN LA NUBE
+            </button>
+        </div>
+    </div>
+
+    <!-- INTERACTIVIDAD EXCLUSIVA DE LA CONFIGURACIÓN -->
+    <script>
+        const btnVolver = document.getElementById('btn-volver-biblioteca');
+        const toggleMods = document.getElementById('toggle-mods');
+        const modLoaderBlock = document.getElementById('mod-loader-block');
+        const btnImportar = document.getElementById('btn-importar-local');
+        const btnSave = document.getElementById('btn-save');
+
+        // BOTÓN VOLVER: Regresa físicamente al listado de Steam
+        btnVolver.addEventListener('click', () => {
+            window.location.href = 'biblioteca.html';
+        });
+
+        // Escucha el interruptor de mods
+        toggleMods.addEventListener('change', () => {
+            modLoaderBlock.style.display = toggleMods.checked ? 'block' : 'none';
+        });
+
+        // Simulación visual al tocar el importador local
+        btnImportar.addEventListener('click', () => {
+            btnImportar.innerText = "📁 CARPETA .MINECRAFT CLONADA";
+            btnImportar.style.borderColor = "#3c8527";
+            btnImportar.style.color = "#3c8527";
+            document.getElementById('input-nombre').value = "Instancia Importada PC";
+        });
+
+        // DETECTAR MODO EDICIÓN: Lee si venimos con un parámetro en la URL
+        const parametrosURL = new URLSearchParams(window.location.search);
+        const serverAEditar = parametrosURL.get('edit');
+        
+        if (serverAEditar) {
+            document.getElementById('input-nombre').value = serverAEditar;
+            document.getElementById('titulo-pantalla').innerText = "Editar Instancia Existente";
+            btnSave.innerText = "GUARDAR CAMBIOS EN LA INSTANCIA";
+        }
+
+        // Acción simulada del botón guardar
+        btnSave.addEventListener('click', () => {
+            btnSave.innerText = "GUARDANDO EN EL MANIFIESTO...";
+            btnSave.disabled = true;
+            setTimeout(() => {
+                window.location.href = 'biblioteca.html'; // Nos regresa triunfantes a la biblioteca
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
