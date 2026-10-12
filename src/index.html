@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bardo Staff - Control Center</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="panel-container">
+        
+        <!-- ENCABEZADO CORPORATIVO -->
+        <header class="panel-header">
+            <div class="header-title-block">
+                <h1>BardoStaff</h1>
+                <span>Panel de Control de Instancias Oficiales</span>
+            </div>
+            <div class="status-indicator">Online</div>
+        </header>
+
+        <!-- CUERPO CENTRAL DE CONFIGURACIÓN -->
+        <main class="panel-main">
+            <div class="config-card">
+                <h2>[ + ] Crear Nueva Instancia / Servidor</h2>
+                
+                <!-- CASILLA: NOMBRE -->
+                <div class="form-group">
+                    <label for="input-nombre">Nombre del Servidor</label>
+                    <input type="text" id="input-nombre" placeholder="Ej: HispaniaCraft, Torneo Semanal..." autocomplete="off">
+                </div>
+
+                <!-- RECUADRO DESPLEGABLE DE VERSIONES MOJANG -->
+                <div class="form-group">
+                    <label for="select-version">Versión de Minecraft</label>
+                    <select id="select-version">
+                        <option value="1.21.1">1.21.1 (Última Estable)</option>
+                        <option value="1.20.1">1.20.1 (Recomendada para Mods)</option>
+                        <option value="1.16.5">1.16.5 (Clásica PvP)</option>
+                    </select>
+                </div>
+
+                <!-- FILA DEL INTERRUPTOR PREMIUM DE MODS -->
+                <div class="switch-row">
+                    <div class="switch-label-block">
+                        <span class="switch-title">Cargador de Mods</span>
+                        <span class="switch-desc">Activa Fabric / Forge para esta instancia</span>
+                    </div>
+                    <!-- El interruptor deslizante de tu idea -->
+                    <label class="premium-switch">
+                        <input type="checkbox" id="toggle-mods">
+                        <span class="slider-round"></span>
+                    </label>
+                </div>
+
+                <!-- MENÚ DESPLEGABLE OCULTO DE MODS (Nace si el switch está prendido) -->
+                <div class="form-group hidden-mod-group" id="mod-loader-block" style="display: none;">
+                    <label for="select-loader">Tipo de Cargador</label>
+                    <select id="select-loader">
+                        <option value="fabric">Fabric Loader</option>
+                        <option value="neoforge">NeoForge</option>
+                        <option value="forge">Forge Legacy</option>
+                    </select>
+                </div>
+
+                <!-- BOTÓN MÁGICO DE ACCIÓN -->
+                <button class="btn-publicar" id="btn-save">
+                    ACTUALIZAR PIZARRA EN LA NUBE
+                </button>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Script de interactividad avanzada y conexión con el Puente -->
+    <script>
+        const toggleMods = document.getElementById('toggle-mods');
+        const modLoaderBlock = document.getElementById('mod-loader-block');
+        
+        // Elementos del formulario
+        const inputNombre = document.getElementById('input-nombre');
+        const selectVersion = document.getElementById('select-version');
+        const selectLoader = document.getElementById('select-loader');
+        const btnSave = document.getElementById('btn-save');
+
+        // Escucha el interruptor en vivo para ocultar o mostrar el segundo recuadro
+        toggleMods.addEventListener('change', () => {
+            if (toggleMods.checked) {
+                modLoaderBlock.style.display = 'block';
+            } else {
+                modLoaderBlock.style.display = 'none';
+            }
+        });
+
+        // ESCUCHA EL CLIC EN EL BOTÓN VERDE DE ACCIÓN
+        btnSave.addEventListener('click', async () => {
+            // Empaquetamos el estado de los recuadros desplegables y el interruptor
+            const datosFormulario = {
+                nombre: inputNombre.value.trim(),
+                version: selectVersion.value,
+                llevaMods: toggleMods.checked,
+                cargador: selectLoader.value
+            };
+
+            console.log('[VISUAL STAFF] Despachando datos al puente seguro...', datosFormulario);
+            btnSave.disabled = true; // Congela el botón para evitar doble clic
+            btnSave.innerText = "PROCESANDO CAMBIOS...";
+
+            try {
+                // Llamamos a la API expuesta en el preload.js
+                const respuesta = await window.staffAPI.enviarDatosPizarra(datosFormulario);
+                
+                if (respuesta && respuesta.ok) {
+                    btnSave.innerText = "¡PIZARRA ACTUALIZADA EN EL DISCO!";
+                    btnSave.style.backgroundColor = "#242424"; // Cambia a gris sutil de éxito
+                    
+                    // Lo regresamos a la normalidad después de 2 segundos
+                    setTimeout(() => {
+                        btnSave.disabled = false;
+                        btnSave.innerText = "ACTUALIZAR PIZARRA EN LA NUBE";
+                        btnSave.style.backgroundColor = "#3c8527";
+                    }, 2000);
+                }
+            } catch (error) {
+                console.error('[VISUAL STAFF] Error al procesar la actualización:', error);
+                btnSave.disabled = false;
+                btnSave.innerText = "ACTUALIZAR PIZARRA EN LA NUBE";
+            }
+        });
+    </script>
+</body>
+</html>

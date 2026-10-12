@@ -1,0 +1,173 @@
+/* PALETA INDUSTRIAL LOFI - BARDO STAFF */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #141414;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    user-select: none;
+}
+
+.panel-container {
+    width: 90%;
+    max-width: 650px;
+    background-color: #1c1c1c;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* ENCABEZADO */
+.panel-header {
+    background-color: #242424;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.panel-header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+.panel-header span {
+    font-size: 12px;
+    color: #565656;
+    font-weight: 600;
+}
+.status-indicator {
+    background-color: rgba(60, 133, 39, 0.15);
+    color: #3c8527;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* INTERIOR DE LA TARJETA */
+.panel-main {
+    padding: 30px;
+}
+.config-card h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 16px;
+    color: #8a8a8a;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* CAJAS DE ENTRADA Y SELECTS RECUADRADOS */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+.form-group label {
+    font-size: 12px;
+    color: #565656;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+.form-group input, .form-group select {
+    background-color: #282828;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 12px 15px;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+.form-group input:focus, .form-group select:focus {
+    border-color: #3c8527;
+}
+
+/* EL INTERRUPTOR DESLIZANTE PREMIUM (SWITCH) */
+.switch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #242424;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+.switch-label-block {
+    display: flex;
+    flex-direction: column;
+}
+.switch-title {
+    font-size: 14px;
+    font-weight: 700;
+}
+.switch-desc {
+    font-size: 11px;
+    color: #565656;
+    margin-top: 2px;
+    font-weight: 600;
+}
+
+/* Física del botón Switch de tu idea */
+.premium-switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+.premium-switch input { opacity: 0; width: 0; height: 0; }
+.slider-round {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #565656;
+    transition: .3s;
+    border-radius: 24px;
+}
+.slider-round:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+input:checked + .slider-round {
+    background-color: #3c8527; /* Se ilumina en verde al prender */
+}
+input:checked + .slider-round:before {
+    transform: translateX(22px);
+}
+
+/* BOTÓN DE CONTROL */
+.btn-publicar {
+    width: 100%;
+    background-color: #3c8527;
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 10px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.btn-publicar:hover { background-color: #4a9e31; }
+.btn-publicar:active { transform: scale(0.99); }
