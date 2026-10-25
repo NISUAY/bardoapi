@@ -176,31 +176,186 @@ body {
     background-color: #222222;
     padding: 20px 30px;
     display: flex;
-    justify-content: flex-end; /* Alinea los botones a la derecha del piso */
+    justify-content: flex-start; /* Reserva todo el extremo derecho del footer. */
     gap: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 /* ESTILOS DE BOTONES INDEPENDIENTES */
-.btn-steam-green { background-color: #3c8527; color: #ffffff; border: none; padding: 12px 24px; font-size: 12px; font-weight: 800; border-radius: 6px; cursor: pointer; letter-spacing: 0.5px; transition: background-color 0.2s; }
+.btn-steam-green {
+    min-width: 180px; height: 50px; background-color: #3c8527; color: #ffffff; border: none;
+    padding: 0 20px; font-size: 12px; font-weight: 800; border-radius: 12px; cursor: pointer;
+    letter-spacing: 0.5px; display: flex; align-items: center; justify-content: center; gap: 9px;
+    transition: background-color 0.2s;
+}
 .btn-steam-green:hover { background-color: #4a9e31; }
-.btn-steam-gray { background-color: #2c2c2c; color: #8a8a8a; border: 1px solid rgba(255, 255, 255, 0.03); padding: 12px 20px; font-size: 11px; font-weight: 800; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; letter-spacing: 0.5px; transition: all 0.2s; }
+.btn-steam-gray {
+    width: 50px; height: 50px; background-color: #2c2c2c; color: #8a8a8a;
+    border: 1px solid rgba(255, 255, 255, 0.03); padding: 0; border-radius: 12px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+}
 .btn-steam-gray:hover { background-color: #343434; color: #ffffff; }
+.btn-steam-gray.is-danger {
+    background-color: rgba(244, 67, 54, 0.12);
+    color: #f44336;
+    border-color: rgba(244, 67, 54, 0.2);
+}
+.btn-steam-gray.is-danger:hover { background-color: #f44336; color: #ffffff; }
 
-/* ESTILO COMPACTO COMPARTIDO CON EL CREAR.HTML */
-.panel-container.standalone-form { width: 90%; max-width: 500px; background-color: #1c1c1c; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.03); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5); overflow: hidden; }
-.panel-header { background-color: #222222; padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
-.header-title-block h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: 0.5px; }
-.header-title-block span { font-size: 11px; color: #565656; font-weight: 600; }
-.panel-main { padding: 25px; }
-.import-shortcut-zone { background-color: #242424; padding: 15px; border-radius: 10px; text-align: center; border: 1px dashed rgba(255, 255, 255, 0.06); }
-.import-title { display: block; font-size: 11px; color: #6a6a6a; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; }
-.divider-text { text-align: center; font-size: 10px; color: #444444; text-transform: uppercase; font-weight: 800; margin: 18px 0; letter-spacing: 1px; }
-.form-group { display: flex; flex-direction: column; margin-bottom: 15px; }
-.form-group label { font-size: 11px; color: #565656; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
-.form-group input, .form-group select { background-color: #262626; border: 1px solid rgba(255, 255, 255, 0.04); padding: 11px 14px; color: #ffffff; border-radius: 6px; font-size: 13px; font-weight: 600; outline: none; }
-.form-group input:focus, .form-group select:focus { border-color: #3c8527; }
-.switch-row { display: flex; justify-content: space-between; align-items: center; background-color: #242424; padding: 12px 15px; border-radius: 10px; margin-bottom: 20px; }
+/* ========================================================
+   2. DISEÑO DEL FORMULARIO DE INSTANCIAS FULL WINDOW EN DOS COLUMNAS (NUEVO)
+   ======================================================== */
+.panel-container.standalone-form {
+    width: 100%;
+    height: 100vh;
+    background-color: #1c1c1c;
+    border-radius: 0px;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+}
+
+/* El pie de botones heredó la regla de botones de la biblioteca, forzamos al de volver a ser cuadrado */
+.panel-header .btn-close-modal {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: #2c2c2c;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    color: #8a8a8a;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.panel-header .btn-close-modal:hover {
+    color: #ffffff;
+    background-color: #343434;
+}
+
+/* DISTRIBUCIÓN CENTRAL DE LAS DOS COLUMNAS INHALÁMBRICAS */
+.form-full-window-layout {
+    flex: 1;
+    padding: 50px;
+    max-width: 900px; /* Ancho total del búnker del formulario alineado */
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Mitad y mitad perfectas */
+    gap: 50px; /* Separación de aire premium en el medio */
+    box-sizing: border-box;
+    align-items: flex-start;
+}
+
+.form-column {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* COLUMNA IZQUIERDA: ZONA LOGO UPLOADER INDUSTRIAL */
+.logo-uploader-zone {
+    background-color: #222222;
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.logo-uploader-zone:hover {
+    border-color: #3c8527;
+    background-color: #242424;
+}
+
+/* El casillero del Preview del Logo */
+.logo-preview-box {
+    width: 90px;
+    height: 90px;
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #444444;
+    margin-bottom: 15px;
+    overflow: hidden;
+    transition: color 0.2s ease;
+}
+.logo-uploader-zone:hover .logo-preview-box {
+    color: #3c8527; /* Enciende la torre de fábrica en verde en el hover */
+}
+
+/* La imagen real una vez subida por el staff */
+.uploaded-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorte perfecto que abrace los bordes redondos */
+}
+
+.upload-text-hint {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    display: block;
+}
+.upload-sub-hint {
+    font-size: 11px;
+    color: #565656;
+    display: block;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+/* El clonador abajo del logo */
+.column-graphic .import-shortcut-zone {
+    background-color: #222222;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+.column-graphic .import-title {
+    display: block;
+    font-size: 11px;
+    color: #565656;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* COLUMNA DERECHA: SEPARADORES Y ESTILOS */
+.divider-text {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    font-size: 10px;
+    color: #444444;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin: 20px 0;
+    letter-spacing: 1.5px;
+    width: 100%;
+}
+.divider-text::before, .divider-text::after { content: ''; flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.03); }
+.divider-text::before { margin-right: 15px; }
+.divider-text::after { margin-left: 15px; }
+
+.form-group { display: flex; flex-direction: column; margin-bottom: 20px; width: 100%; }
+.form-group label { font-size: 11px; color: #565656; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px; }
+.form-group input, .form-group select { background-color: #242424; border: 1px solid rgba(255, 255, 255, 0.04); padding: 12px 15px; color: #ffffff; border-radius: 8px; font-size: 13px; font-weight: 600; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.form-group input:focus, .form-group select:focus { border-color: #3c8527; box-shadow: 0 0 12px rgba(60, 133, 39, 0.15); }
+
+.switch-row { display: flex; justify-content: space-between; align-items: center; background-color: #222222; padding: 15px 20px; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.02); width: 100%; box-sizing: border-box; }
 .switch-label-block { display: flex; flex-direction: column; }
 .switch-title { font-size: 13px; font-weight: 700; }
 .switch-desc { font-size: 11px; color: #565656; }
@@ -210,11 +365,10 @@ body {
 .slider-round:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
 input:checked + .slider-round { background-color: #3c8527; }
 input:checked + .slider-round:before { transform: translateX(20px); }
-.btn-steam-gray-import { background-color: #242424; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.04); padding: 10px 15px; font-size: 11px; font-weight: 700; border-radius: 6px; cursor: pointer; width: 100%; transition: all 0.2s; }
-.btn-steam-gray-import:hover { background-color: #2c2c2c; border-color: rgba(255, 255, 255, 0.12); }
-.btn-close-modal { background: none; border: 1px solid rgba(255,255,255,0.05); color: #8a8a8a; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
-.btn-close-modal:hover { color: #ffffff; background-color: #2c2c2c; }
-.btn-publicar { width: 100%; background-color: #3c8527; color: #ffffff; border: none; padding: 14px; font-size: 13px; font-weight: 800; border-radius: 8px; cursor: pointer; margin-top: 5px; letter-spacing: 0.5px; transition: background-color 0.2s; }
+
+.btn-steam-gray-import { background-color: #282828; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.03); padding: 12px 15px; font-size: 11px; font-weight: 700; border-radius: 8px; cursor: pointer; width: 100%; transition: all 0.2s ease; }
+.btn-steam-gray-import:hover { background-color: #303030; border-color: rgba(255, 255, 255, 0.12); }
+.btn-publicar { width: 100%; background-color: #3c8527; color: #ffffff; border: none; padding: 14px; font-size: 13px; font-weight: 800; border-radius: 8px; cursor: pointer; margin-top: 10px; letter-spacing: 0.5px; transition: background-color 0.2s; }
 .btn-publicar:hover { background-color: #4a9e31; }
 
 .instance-row.disabled-instance { opacity: 0.35; border-color: transparent !important; }
