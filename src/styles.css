@@ -203,21 +203,47 @@ body {
 .btn-steam-gray.is-danger:hover { background-color: #f44336; color: #ffffff; }
 
 /* ========================================================
-   2. DISEÑO DEL FORMULARIO DE INSTANCIAS FULL WINDOW EN DOS COLUMNAS (NUEVO)
+   2. DISEÑO DEL FORMULARIO DE INSTANCIAS FULL WINDOW EN DOS COLUMNAS (NUEVO - AMPLIADO)
    ======================================================== */
 .panel-container.standalone-form {
     width: 100%;
     height: 100vh;
     background-color: #1c1c1c;
-    border-radius: 0px;
     border: none;
-    box-shadow: none;
     display: flex;
     flex-direction: column;
 }
 
-/* El pie de botones heredó la regla de botones de la biblioteca, forzamos al de volver a ser cuadrado */
-.panel-header .btn-close-modal {
+/* El nuevo búnker del encabezado alineado horizontalmente */
+.panel-header {
+    background-color: #222222;
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.header-left-block {
+    display: flex;
+    align-items: center; /* Alinea la flecha y los textos al centro vertical */
+    gap: 20px; /* Separación fina entre el botón y el título */
+}
+.header-text-group {
+    display: flex;
+    flex-direction: column;
+}
+.header-text-group h2 { 
+    margin: 0; 
+    font-size: 22px; /* Un toque más grande e imponente */
+    font-weight: 800; 
+    letter-spacing: 0.5px; 
+}
+.header-text-group span { 
+    font-size: 12px; 
+    color: #565656; 
+    font-weight: 600; 
+    margin-top: 2px;
+}
+
+/* LA NUEVA FLECHA DE RETROCESO INTEGRADA */
+.btn-back-arrow {
     width: 44px;
     height: 44px;
     padding: 0;
@@ -231,37 +257,31 @@ body {
     cursor: pointer;
     transition: all 0.2s ease;
 }
-.panel-header .btn-close-modal:hover {
+.btn-back-arrow:hover {
     color: #ffffff;
     background-color: #343434;
 }
 
-/* DISTRIBUCIÓN CENTRAL DE LAS DOS COLUMNAS INHALÁMBRICAS */
+/* AMPLIAMOS EL ANCHO MÁXIMO DEL CUERPO PARA QUE NO QUEDE CHIQUITO */
 .form-full-window-layout {
     flex: 1;
-    padding: 50px;
-    max-width: 900px; /* Ancho total del búnker del formulario alineado */
+    padding: 60px 40px;
+    max-width: 1000px; /* <--- Subimos el ancho general de la zona central */
     width: 100%;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr; /* Mitad y mitad perfectas */
-    gap: 50px; /* Separación de aire premium en el medio */
+    grid-template-columns: 1fr 1fr;
+    gap: 60px; /* Más aire en el medio de las columnas */
     box-sizing: border-box;
     align-items: flex-start;
 }
 
-.form-column {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-
-/* COLUMNA IZQUIERDA: ZONA LOGO UPLOADER INDUSTRIAL */
+/* AGRANDADO DE LA ZONA DE LOGO */
 .logo-uploader-zone {
     background-color: #222222;
     border: 1px dashed rgba(255, 255, 255, 0.05);
     border-radius: 12px;
-    padding: 30px;
+    padding: 40px 30px; /* Más cuerpo interno */
     text-align: center;
     cursor: pointer;
     margin-bottom: 25px;
@@ -269,106 +289,116 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.2s ease;
 }
-.logo-uploader-zone:hover {
-    border-color: #3c8527;
-    background-color: #242424;
-}
-
-/* El casillero del Preview del Logo */
 .logo-preview-box {
-    width: 90px;
-    height: 90px;
+    width: 110px; /* <--- Subimos el tamaño del cuadro del logo */
+    height: 110px;
     background-color: #1a1a1a;
-    border-radius: 12px;
+    border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.02);
     display: flex;
     align-items: center;
     justify-content: center;
     color: #444444;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     overflow: hidden;
-    transition: color 0.2s ease;
 }
-.logo-uploader-zone:hover .logo-preview-box {
-    color: #3c8527; /* Enciende la torre de fábrica en verde en el hover */
-}
-
-/* La imagen real una vez subida por el staff */
-.uploaded-logo-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Recorte perfecto que abrace los bordes redondos */
-}
-
-.upload-text-hint {
-    font-size: 13px;
-    font-weight: 700;
-    color: #ffffff;
-    display: block;
-}
-.upload-sub-hint {
-    font-size: 11px;
-    color: #565656;
-    display: block;
-    margin-top: 4px;
-    font-weight: 600;
-}
+.upload-text-hint { font-size: 14px; font-weight: 700; color: #ffffff; }
+.upload-sub-hint { font-size: 11px; color: #565656; margin-top: 6px; }
 
 /* El clonador abajo del logo */
 .column-graphic .import-shortcut-zone {
     background-color: #222222;
-    padding: 15px;
+    padding: 20px;
     border-radius: 12px;
     text-align: center;
     border: 1px solid rgba(255, 255, 255, 0.02);
 }
-.column-graphic .import-title {
-    display: block;
-    font-size: 11px;
-    color: #565656;
-    font-weight: 800;
-    margin-bottom: 10px;
-    text-transform: uppercase;
+.column-graphic .import-title { 
+    display: block; 
+    font-size: 12px; 
+    color: #565656; 
+    font-weight: 800; 
+    margin-bottom: 12px; 
+    text-transform: uppercase; 
+}
+.btn-steam-gray-import { 
+    background-color: #282828; 
+    color: #ffffff; 
+    border: 1px solid rgba(255, 255, 255, 0.03); 
+    padding: 14px 20px; 
+    font-size: 12px; 
+    font-weight: 700; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    width: 100%; 
+    transition: all 0.2s ease; 
+}
+.btn-steam-gray-import:hover { background-color: #303030; border-color: rgba(255, 255, 255, 0.12); }
+
+/* AGRANDADO DE CASILLAS DE TEXTO Y SELECTS DE LA DERECHA */
+.form-group { display: flex; flex-direction: column; margin-bottom: 25px; width: 100%; }
+.form-group label { 
+    font-size: 12px; 
+    color: #565656; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    margin-bottom: 8px; 
+    letter-spacing: 0.5px; 
 }
 
-/* COLUMNA DERECHA: SEPARADORES Y ESTILOS */
-.divider-text {
-    display: flex;
-    align-items: center;
-    text-align: center;
-    font-size: 10px;
-    color: #444444;
-    text-transform: uppercase;
-    font-weight: 800;
-    margin: 20px 0;
-    letter-spacing: 1.5px;
-    width: 100%;
+/* Inyeccion de mayor altura y tipografia a los inputs */
+.form-group input, .form-group select { 
+    background-color: #242424; 
+    border: 1px solid rgba(255, 255, 255, 0.04); 
+    padding: 14px 18px; /* <--- Más relleno para que se sientan imponentes */
+    color: #ffffff; 
+    border-radius: 8px; 
+    font-size: 15px; /* <--- Letra más grande y legible */
+    font-weight: 600; 
+    outline: none; 
+    transition: all 0.2s ease; 
 }
-.divider-text::before, .divider-text::after { content: ''; flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.03); }
-.divider-text::before { margin-right: 15px; }
-.divider-text::after { margin-left: 15px; }
-
-.form-group { display: flex; flex-direction: column; margin-bottom: 20px; width: 100%; }
-.form-group label { font-size: 11px; color: #565656; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px; }
-.form-group input, .form-group select { background-color: #242424; border: 1px solid rgba(255, 255, 255, 0.04); padding: 12px 15px; color: #ffffff; border-radius: 8px; font-size: 13px; font-weight: 600; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
 .form-group input:focus, .form-group select:focus { border-color: #3c8527; box-shadow: 0 0 12px rgba(60, 133, 39, 0.15); }
 
-.switch-row { display: flex; justify-content: space-between; align-items: center; background-color: #222222; padding: 15px 20px; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.02); width: 100%; box-sizing: border-box; }
-.switch-label-block { display: flex; flex-direction: column; }
-.switch-title { font-size: 13px; font-weight: 700; }
-.switch-desc { font-size: 11px; color: #565656; }
+/* AGRANDADO DEL BOTÓN VERDE PRINCIPAL */
+.btn-publicar { 
+    width: 100%; 
+    background-color: #3c8527; 
+    color: #ffffff; 
+    border: none; 
+    padding: 16px; /* <--- Botón más gordo y premium */
+    font-size: 15px; /* <--- Letra más grande */
+    font-weight: 800; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    margin-top: 15px; 
+    letter-spacing: 0.5px; 
+    transition: background-color 0.2s; 
+}
+.btn-publicar:hover { background-color: #4a9e31; }
+
+/* SWITCH ROW AGRANDADO */
+.switch-row { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    background-color: #222222; 
+    padding: 18px 22px; 
+    border-radius: 12px; 
+    margin-bottom: 25px; 
+    border: 1px solid rgba(255, 255, 255, 0.02); 
+    width: 100%; 
+    box-sizing: border-box; 
+}
+.switch-title { font-size: 14px; font-weight: 700; }
+.switch-desc { font-size: 11px; color: #565656; margin-top: 2px; }
 .premium-switch { position: relative; display: inline-block; width: 42px; height: 22px; }
 .premium-switch input { opacity: 0; width: 0; height: 0; }
 .slider-round { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #565656; transition: .3s; border-radius: 22px; }
 .slider-round:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
 input:checked + .slider-round { background-color: #3c8527; }
 input:checked + .slider-round:before { transform: translateX(20px); }
-
-.btn-steam-gray-import { background-color: #282828; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.03); padding: 12px 15px; font-size: 11px; font-weight: 700; border-radius: 8px; cursor: pointer; width: 100%; transition: all 0.2s ease; }
-.btn-steam-gray-import:hover { background-color: #303030; border-color: rgba(255, 255, 255, 0.12); }
-.btn-publicar { width: 100%; background-color: #3c8527; color: #ffffff; border: none; padding: 14px; font-size: 13px; font-weight: 800; border-radius: 8px; cursor: pointer; margin-top: 10px; letter-spacing: 0.5px; transition: background-color 0.2s; }
-.btn-publicar:hover { background-color: #4a9e31; }
 
 .instance-row.disabled-instance { opacity: 0.35; border-color: transparent !important; }

@@ -11,16 +11,18 @@
     <!-- CONTENEDOR MAESTRO EXPANDIDO A PANTALLA COMPLETA -->
     <div class="panel-container standalone-form">
         
-        <!-- ENCABEZADO DE EXTREMO A EXTREMO -->
+        <!-- ENCABEZADO DE EXTREMO A EXTREMO CON ALINEACIÓN HORIZONTAL -->
         <header class="panel-header">
-            <div class="header-title-block">
-                <h2 id="titulo-pantalla">Crear Nueva Instancia</h2>
-                <span>Alineación directa con el manifiesto remoto</span>
+            <!-- La flecha ahora vive pegada al título en la misma línea -->
+            <div class="header-left-block">
+                <button class="btn-back-arrow" id="btn-volver-biblioteca" title="Volver a la Biblioteca">
+                    <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg>
+                </button>
+                <div class="header-text-group">
+                    <h2 id="titulo-pantalla">Crear Nueva Instancia</h2>
+                    <!-- Aquí se borró completamente el renglón de la etiqueta <span> -->
+                </div>
             </div>
-            <!-- Botón volver transformado en un cuadrado lofi compacto -->
-            <button class="btn-close-modal" id="btn-volver-biblioteca" title="Volver a la Biblioteca">
-                <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg>
-            </button>
         </header>
 
         <!-- CUERPO CENTRAL DIVIDIDO EN DOS COLUMNAS SIMÉTRICAS -->
