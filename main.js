@@ -7,10 +7,10 @@ let ventanaStaff;
 
 function crearVentanaStaff() {
     ventanaStaff = new BrowserWindow({
-        width: 900,
-        height: 650,
-        minWidth: 800,
-        minHeight: 550,
+        width: 1000,
+        height: 600,
+        minWidth: 890,
+        minHeight: 510,
         backgroundColor: '#141414', // Fondo gris oscuro industrial
         title: "Bardo Client - Panel de Staff",
         icon: path.join(__dirname, 'src/assets/icon.png'), // Por si le pones icono después
