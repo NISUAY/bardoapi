@@ -48,7 +48,8 @@ body {
 .bulk-actions-bar span { font-size: 13px; font-weight: 700; color: #8a8a8a; }
 .btn-bulk-delete {
     background-color: rgba(244, 67, 54, 0.12); color: #f44336; border: 1px solid rgba(244, 67, 54, 0.2);
-    padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;
+    width: 50px; height: 50px; padding: 0; border-radius: 12px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
 }
 .btn-bulk-delete:hover { background-color: #f44336; color: #ffffff; }
 
@@ -67,8 +68,10 @@ body {
 .instance-row {
     position: relative;
     background-color: #222222;
-    border-radius: 10px;
-    padding: 15px 20px;
+    height: 50px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    padding: 0 20px 0 13px;
     display: flex;
     align-items: center;
     border: 1px solid rgba(255, 255, 255, 0.02);
@@ -80,20 +83,24 @@ body {
     z-index: 10; /* <--- NUEVO: Mueve la fila entera al frente de la pantalla en el hover */
 }
 
-/* Checkbox lateral izquierdo */
+/* Ranura derecha fija: el checkbox sustituye al botón de opciones. */
 .card-checkbox-wrapper {
-    margin-right: 15px;
-    display: flex;
+    width: 30px;
+    height: 30px;
     align-items: center;
+    justify-content: center;
 }
 .select-instance-check { width: 18px; height: 18px; accent-color: #3c8527; cursor: pointer; }
 
 /* El vector de la torre metido en la barra */
 .row-icon {
+    width: 24px;
+    height: 24px;
     color: #565656;
     margin-right: 20px;
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     transition: color 0.2s;
 }
 .instance-row:hover .row-icon {
@@ -177,7 +184,7 @@ body {
     padding: 20px 30px;
     display: flex;
     justify-content: flex-start; /* Reserva todo el extremo derecho del footer. */
-    gap: 12px;
+    gap: 15px; /* Misma cadencia vertical entre controles del launcher. */
     border-top: 1px solid rgba(255, 255, 255, 0.04);
 }
 
@@ -303,7 +310,10 @@ body {
     color: #444444;
     margin-bottom: 20px;
     overflow: hidden;
+    transition: color 0.2s ease;
 }
+.logo-uploader-zone:hover { border-color: #3c8527; }
+.logo-uploader-zone:hover .logo-preview-box { color: #3c8527; }
 .upload-text-hint { font-size: 14px; font-weight: 700; color: #ffffff; }
 .upload-sub-hint { font-size: 11px; color: #565656; margin-top: 6px; }
 
@@ -315,14 +325,6 @@ body {
     text-align: center;
     border: 1px solid rgba(255, 255, 255, 0.02);
 }
-.column-graphic .import-title { 
-    display: block; 
-    font-size: 12px; 
-    color: #565656; 
-    font-weight: 800; 
-    margin-bottom: 12px; 
-    text-transform: uppercase; 
-}
 .btn-steam-gray-import { 
     background-color: #282828; 
     color: #ffffff; 
@@ -333,8 +335,13 @@ body {
     border-radius: 8px; 
     cursor: pointer; 
     width: 100%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     transition: all 0.2s ease; 
 }
+.btn-steam-gray-import svg { flex-shrink: 0; }
 .btn-steam-gray-import:hover { background-color: #303030; border-color: rgba(255, 255, 255, 0.12); }
 
 /* AGRANDADO DE CASILLAS DE TEXTO Y SELECTS DE LA DERECHA */
