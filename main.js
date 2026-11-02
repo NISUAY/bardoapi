@@ -9,8 +9,8 @@ function crearVentanaStaff() {
     ventanaStaff = new BrowserWindow({
         width: 1000,
         height: 600,
-        minWidth: 890,
-        minHeight: 510,
+        minWidth: 1000,
+        minHeight: 600,
         backgroundColor: '#141414', // Fondo gris oscuro industrial
         title: "Bardo Client - Panel de Staff",
         icon: path.join(__dirname, 'src/assets/icon.png'), // Por si le pones icono después
@@ -21,6 +21,8 @@ function crearVentanaStaff() {
             preload: path.join(__dirname, 'preload.js') // <--- NUEVA LÍNEA: Activa el pasaporte seguro
         }
     });
+
+    ventanaStaff.setAspectRatio(1000 / 600);
 
     // Removemos la barra de menús clásica anticuada de Windows
     ventanaStaff.setMenuBarVisibility(false);
