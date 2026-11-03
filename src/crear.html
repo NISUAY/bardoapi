@@ -175,11 +175,28 @@
             btnSave.innerText = "GUARDAR CAMBIOS EN LA INSTANCIA";
         }
 
-        // Animación simulada del botón verde
-        btnSave.addEventListener('click', () => {
-            btnSave.innerText = "GUARDANDO EN EL MANIFIESTO...";
+        // Publicación real y asíncrona del manifiesto en la nube.
+        btnSave.addEventListener('click', async () => {
+            const datosInstancia = {
+                nombre: document.getElementById('input-nombre').value,
+                version: document.getElementById('select-version').value,
+                llevaMods: toggleMods.checked,
+                cargador: document.getElementById('select-loader').value
+            };
+
+            btnSave.innerText = "PUBLICANDO EN LA NUBE...";
             btnSave.disabled = true;
-            setTimeout(() => { window.location.href = 'biblioteca.html'; }, 1000);
+
+            try {
+                const resultado = await window.staffAPI.subirPizarraNube(datosInstancia);
+                if (!resultado?.ok) throw new Error(resultado?.error || 'No se pudo publicar el manifiesto.');
+                window.location.href = 'biblioteca.html';
+            } catch (error) {
+                console.error('No se pudo publicar el manifiesto:', error);
+                btnSave.innerText = "ACTUALIZAR PIZARRA EN LA NUBE";
+                btnSave.disabled = false;
+                alert(error.message || 'No se pudo publicar el manifiesto.');
+            }
         });
     </script>
 </body>

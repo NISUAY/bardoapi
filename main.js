@@ -2,6 +2,13 @@ const { app, BrowserWindow, ipcMain } = require('electron'); // <--- ¡AQUÍ EST
 const path = require('path');
 const fs = require('fs');
 
+// Configuración de publicación. Nunca guardes un PAT real en el código fuente.
+const GITHUB_TOKEN = process.env.BARDO_GITHUB_TOKEN || '';
+const GITHUB_OWNER = 'NISUAY';
+const GITHUB_REPO = 'bardoclient';
+const GITHUB_MANIFEST_PATH = 'manifiesto.json';
+const GITHUB_CONTENTS_URL = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_MANIFEST_PATH}`;
+
 
 let ventanaStaff;
 
@@ -43,41 +50,98 @@ app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit();
 });
 
-// ======================================================================
-// RECEPTOR DEL STAFF: FABRICANTE DE LA PIZARRA EN LA NUBE
-// ======================================================================
+function crearManifiesto(datosInstancia) {
+    if (!datosInstancia || typeof datosInstancia !== 'object') {
+        throw new Error('Los datos de la instancia no son válidos.');
+    }
+
+    const nombre = String(datosInstancia.nombre || '').trim();
+    const versionMinecraft = String(datosInstancia.version || '').trim();
+    const requiereMods = Boolean(datosInstancia.llevaMods);
+    const cargadorMods = requiereMods ? String(datosInstancia.cargador || '').trim() : 'vanilla';
+
+    if (!nombre || !versionMinecraft || (requiereMods && !cargadorMods)) {
+        throw new Error('Completa el nombre, la versión y el cargador de mods cuando corresponda.');
+    }
+
+    return {
+        actualizacionesLauncher: { versionActual: '1.0.0' },
+        servidores: [{
+            id: 'srv_01',
+            nombre,
+            activo: true,
+            versionMinecraft,
+            requiereMods,
+            cargadorMods
+        }]
+    };
+}
+
+function crearCabecerasGitHub() {
+    return {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${GITHUB_TOKEN}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'BardoStaff'
+    };
+}
+
+async function obtenerShaRemoto() {
+    const respuesta = await fetch(GITHUB_CONTENTS_URL, { headers: crearCabecerasGitHub() });
+
+    if (respuesta.status === 404) return null;
+    if (!respuesta.ok) {
+        throw new Error(`GitHub rechazó la lectura del manifiesto (${respuesta.status}).`);
+    }
+
+    const archivo = await respuesta.json();
+    if (!archivo.sha) throw new Error('GitHub no devolvió el SHA del manifiesto existente.');
+    return archivo.sha;
+}
+
+async function publicarManifiestoEnGitHub(manifiesto) {
+    if (!GITHUB_TOKEN) {
+        throw new Error('Falta BARDO_GITHUB_TOKEN. Configúralo como variable de entorno antes de iniciar BardoStaff.');
+    }
+
+    const sha = await obtenerShaRemoto();
+    const contenido = Buffer.from(JSON.stringify(manifiesto, null, 2), 'utf8').toString('base64');
+    const cuerpo = {
+        message: 'Actualizar manifiesto desde BardoStaff',
+        content: contenido
+    };
+    if (sha) cuerpo.sha = sha;
+
+    const respuesta = await fetch(GITHUB_CONTENTS_URL, {
+        method: 'PUT',
+        headers: crearCabecerasGitHub(),
+        body: JSON.stringify(cuerpo)
+    });
+
+    if (!respuesta.ok) {
+        const detalle = await respuesta.json().catch(() => ({}));
+        throw new Error(detalle.message || `GitHub rechazó la publicación (${respuesta.status}).`);
+    }
+
+    return respuesta.json();
+}
+
+// Persistencia local útil para pruebas sin red.
 ipcMain.handle('pizarra:guardar', async (_evento, datosInstancia) => {
-    console.log('[CEREBRO STAFF] Recibidos datos del formulario visual:', datosInstancia);
-    
+    const manifiesto = crearManifiesto(datosInstancia);
+    const rutaPizarra = path.join(__dirname, GITHUB_MANIFEST_PATH);
+    await fs.promises.writeFile(rutaPizarra, JSON.stringify(manifiesto, null, 2), 'utf8');
+    return { ok: true, ruta: rutaPizarra };
+});
+
+// Publicación asíncrona en GitHub Contents API: crea o actualiza el manifiesto.
+ipcMain.handle('pizarra:subir-nube', async (_evento, datosInstancia) => {
     try {
-        // Estructuramos el formato JSON universal idéntico al que leerá el launcher a futuro
-        const manifiestoEstructurado = {
-            actualizacionesLauncher: {
-                versionActual: "1.0.0"
-            },
-            servidores: [
-                {
-                    id: "srv_01", // ID técnica inmutable base para las pruebas
-                    nombre: datosInstancia.nombre || "Servidor Oficial",
-                    activo: true,
-                    versionMinecraft: datosInstancia.version,
-                    requiereMods: datosInstancia.llevaMods,
-                    cargadorMods: datosInstancia.llevaMods ? datosInstancia.cargador : "vanilla"
-                }
-            ]
-        };
-
-        // Definimos la ruta local donde se va a guardar la pizarra para el testeo
-        const rutaPizarra = path.join(__dirname, 'manifiesto.json');
-
-        // Escribimos el archivo de texto en tu disco duro formateado de forma hermosa (con 2 espacios)
-        fs.writeFileSync(rutaPizarra, JSON.stringify(manifiestoEstructurado, null, 2), 'utf-8');
-        
-        console.log(`[CEREBRO STAFF] ¡Pizarra guardada con éxito en la raíz! Ruta: ${rutaPizarra}`);
-        return { ok: true };
-
+        const manifiesto = crearManifiesto(datosInstancia);
+        const resultado = await publicarManifiestoEnGitHub(manifiesto);
+        return { ok: true, sha: resultado.content?.sha || null };
     } catch (error) {
-        console.error('[CEREBRO STAFF] Error crítico al escribir el archivo:', error);
-        throw error;
+        console.error('[CEREBRO STAFF] Error al publicar manifiesto:', error.message);
+        return { ok: false, error: error.message };
     }
 });
