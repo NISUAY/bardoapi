@@ -7,11 +7,7 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <!-- CONTAINER PRINCIPAL HORIZONTAL -->
     <div class="steam-container">
-        
-        <!-- ENCABEZADO SIMPLIFICADO SUPERIOR -->
         <header class="steam-navbar">
             <div class="logo-block">
                 <h1>BardoStaff</h1>
@@ -19,98 +15,9 @@
             </div>
         </header>
 
-        <!-- LISTA VERTICAL DE SERVIDORES EN BARRAS HORIZONTALES (CON SCROLL) -->
-        <main class="server-list-rows">
-            
-            <!-- FILA 1: HISPANIACRAFT -->
-            <div class="instance-row" data-card-id="srv_01">
-                <!-- Icono de la torre -->
-                <div class="row-icon">
-                    <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-card-server"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /><path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /><path d="M7 8l.01 0" /><path d="M7 16l.01 0" /></svg>
-                </div>
+        <!-- Las filas se construyen desde el manifiesto mediante el puente seguro. -->
+        <main class="server-list-rows" id="contenedor-instancias"></main>
 
-                <!-- Bloque de datos central -->
-                <div class="row-info-block">
-                    <h3>HispaniaCraft</h3>
-                    <span class="row-badge-version">Fabric - 1.20.1</span>
-                </div>
-
-                <!-- Botón de los 3 puntitos en la punta derecha -->
-                <div class="row-actions-corner">
-                    <div class="card-checkbox-wrapper" style="display: none;">
-                        <input type="checkbox" class="select-instance-check" aria-label="Seleccionar HispaniaCraft">
-                    </div>
-                    <button class="btn-three-dots" title="Opciones">
-                        <svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg>
-                    </button>
-
-                    <!-- Menú desplegable flotante -->
-                    <div class="dots-dropdown-menu" style="display: none;">
-                        <button class="dropdown-item btn-info">
-                            <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 9h.01" /><path d="M11 12h1v4h1" /></svg>
-                            Información
-                        </button>
-                        <button class="dropdown-item btn-edit-instance">
-                            <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" /><path d="M13.5 6.5l4 4" /></svg>
-                            Editar Instancia
-                        </button>
-                        <button class="dropdown-item btn-toggle-active">
-                            <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 10.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" /><path d="M3 12c2.448 -4 5.448 -6 9 -6s6.552 2 9 6c-2.448 4 -5.448 6 -9 6s-6.552 -2 -9 -6z" /></svg>
-                            Cambiar Estado
-                        </button>
-                        <div class="dropdown-divider"></div>
-                        <button class="dropdown-item btn-delete text-danger">
-                            <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /></svg>
-                            Eliminar
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FILA 2: SERVIDOR 2 -->
-            <div class="instance-row" data-card-id="srv_02">
-                <div class="row-icon">
-                    <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-card-server"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /><path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /><path d="M7 8l.01 0" /><path d="M7 16l.01 0" /></svg>
-                </div>
-
-                <div class="row-info-block">
-                    <h3>Servidor 2</h3>
-                    <span class="row-badge-version">Vanilla - 1.21.1</span>
-                </div>
-
-                <div class="row-actions-corner">
-                    <div class="card-checkbox-wrapper" style="display: none;">
-                        <input type="checkbox" class="select-instance-check" aria-label="Seleccionar Servidor 2">
-                    </div>
-                    <button class="btn-three-dots" title="Opciones">
-                        <svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg>
-                    </button>
-
-                    <div class="dots-dropdown-menu" style="display: none;">
-                        <button class="dropdown-item btn-info">
-                            <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 9h.01" /><path d="M11 12h1v4h1" /></svg>
-                            Información
-                        </button>
-                        <button class="dropdown-item btn-edit-instance">
-                            <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" /><path d="M13.5 6.5l4 4" /></svg>
-                            Editar Instancia
-                        </button>
-                        <button class="dropdown-item btn-toggle-active">
-                            <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 10.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" /><path d="M3 12c2.448 -4 5.448 -6 9 -6s6.552 2 9 6c-2.448 4 -5.448 6 -9 6s-6.552 -2 -9 -6z" /></svg>
-                            Cambiar Estado
-                        </button>
-                        <div class="dropdown-divider"></div>
-                        <button class="dropdown-item btn-delete text-danger">
-                            <svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /></svg>
-                            Eliminar
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-        </main>
-
-        <!-- TU NUEVA CONTROL CENTER INFERIOR: BOTONES ABAJO -->
         <footer class="steam-footer-controls">
             <button class="btn-steam-green" id="btn-ir-creador">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
@@ -123,106 +30,179 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16" /><path d="M10 11v6" /><path d="M14 11v6" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
             </button>
         </footer>
-
     </div>
 
-    <!-- MANTENEMOS TU CONTROL DE CLICS E INTERACTIVIDAD GRÁFICA INTACTO -->
     <script>
+        const contenedorInstancias = document.getElementById('contenedor-instancias');
         const btnIrCreador = document.getElementById('btn-ir-creador');
         const btnModoOrganizar = document.getElementById('btn-modo-organizar');
         const btnEliminarMasivo = document.getElementById('btn-eliminar-masivo');
         const contenidoOrganizarOriginal = btnModoOrganizar.innerHTML;
         const iconoCancelarSeleccion = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M18.364 5.636l-12.728 12.728" /></svg>';
-        
         let modoOrganizarActivo = false;
 
-        // BOTÓN + CREAR INSTANCIA
-        btnIrCreador.addEventListener('click', () => {
-            window.location.href = 'crear.html';
-        });
+        const svg = (paths, ancho = 24, grosor = 2) => {
+            const icono = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            icono.setAttribute('width', String(ancho));
+            icono.setAttribute('height', String(ancho));
+            icono.setAttribute('viewBox', '0 0 24 24');
+            icono.setAttribute('fill', 'none');
+            icono.setAttribute('stroke', 'currentColor');
+            icono.setAttribute('stroke-width', String(grosor));
+            icono.setAttribute('stroke-linecap', 'round');
+            icono.setAttribute('stroke-linejoin', 'round');
+            icono.innerHTML = paths;
+            return icono;
+        };
 
-        // LÓGICA DE LOS 3 PUNTITOS
-        document.querySelectorAll('.btn-three-dots').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const menu = btn.nextElementSibling;
-                document.querySelectorAll('.dots-dropdown-menu').forEach(m => {
-                    if (m !== menu) m.style.display = 'none';
-                });
-                menu.style.display = menu.style.display === 'none' ? 'flex' : 'none';
+        const ICONOS = {
+            servidor: '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /><path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /><path d="M7 8l.01 0" /><path d="M7 16l.01 0" />',
+            puntos: '<path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />',
+            info: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 9h.01" /><path d="M11 12h1v4h1" />',
+            editar: '<path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" /><path d="M13.5 6.5l4 4" />',
+            estado: '<path d="M10.5 10.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" /><path d="M3 12c2.448 -4 5.448 -6 9 -6s6.552 2 9 6c-2.448 4 -5.448 6 -9 6s-6.552 -2 -9 -6z" />',
+            eliminar: '<path d="M4 7h16" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />'
+        };
+
+        function cerrarMenus() {
+            document.querySelectorAll('.dots-dropdown-menu').forEach(menu => { menu.style.display = 'none'; });
+        }
+
+        function versionVisible(instancia) {
+            const cargador = instancia.requiereMods ? instancia.cargadorMods : 'vanilla';
+            return `${cargador.charAt(0).toUpperCase() + cargador.slice(1)} - ${instancia.versionMinecraft}`;
+        }
+
+        function crearAccion(clase, etiqueta, icono, alClic) {
+            const boton = document.createElement('button');
+            boton.className = `dropdown-item ${clase}`;
+            boton.append(svg(icono, 14), document.createTextNode(etiqueta));
+            boton.addEventListener('click', evento => {
+                evento.stopPropagation();
+                alClic();
             });
-        });
+            return boton;
+        }
 
-        document.addEventListener('click', () => {
-            document.querySelectorAll('.dots-dropdown-menu').forEach(m => m.style.display = 'none');
-        });
+        function crearFila(instancia) {
+            const fila = document.createElement('div');
+            fila.className = 'instance-row';
+            fila.dataset.cardId = instancia.id;
+            if (!instancia.activo) fila.classList.add('disabled-instance');
 
-        // ACCIONES INDIVIDUALES
-        document.querySelectorAll('.btn-toggle-active').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                btn.closest('.instance-row').classList.toggle('disabled-instance');
+            const icono = document.createElement('div');
+            icono.className = 'row-icon';
+            icono.append(svg(ICONOS.servidor, 24, 1.5));
+
+            const datos = document.createElement('div');
+            datos.className = 'row-info-block';
+            const titulo = document.createElement('h3');
+            titulo.textContent = instancia.nombre;
+            const version = document.createElement('span');
+            version.className = 'row-badge-version';
+            version.textContent = versionVisible(instancia);
+            datos.append(titulo, version);
+
+            const acciones = document.createElement('div');
+            acciones.className = 'row-actions-corner';
+            const seleccion = document.createElement('div');
+            seleccion.className = 'card-checkbox-wrapper';
+            seleccion.style.display = modoOrganizarActivo ? 'flex' : 'none';
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'select-instance-check';
+            checkbox.setAttribute('aria-label', `Seleccionar ${instancia.nombre}`);
+            seleccion.append(checkbox);
+
+            const puntos = document.createElement('button');
+            puntos.className = 'btn-three-dots';
+            puntos.title = 'Opciones';
+            puntos.style.display = modoOrganizarActivo ? 'none' : 'flex';
+            puntos.append(svg(ICONOS.puntos, 18, 2.5));
+
+            const menu = document.createElement('div');
+            menu.className = 'dots-dropdown-menu';
+            menu.style.display = 'none';
+            menu.append(
+                crearAccion('btn-info', 'Información', ICONOS.info, () => {
+                    alert(`Detalles técnicos de la instancia:\n- Estado: ${instancia.activo ? 'Validado' : 'Inactiva'}\n- Motor: Minecraft ${instancia.versionMinecraft}\n- Núcleo: ${instancia.requiereMods ? instancia.cargadorMods : 'Vanilla'}`);
+                }),
+                crearAccion('btn-edit-instance', 'Editar Instancia', ICONOS.editar, () => {
+                    window.location.href = `crear.html?edit=${encodeURIComponent(instancia.nombre)}`;
+                }),
+                crearAccion('btn-toggle-active', 'Cambiar Estado', ICONOS.estado, () => {
+                    instancia.activo = !instancia.activo;
+                    fila.classList.toggle('disabled-instance', !instancia.activo);
+                    cerrarMenus();
+                })
+            );
+            const divisor = document.createElement('div');
+            divisor.className = 'dropdown-divider';
+            menu.append(divisor, crearAccion('btn-delete text-danger', 'Eliminar', ICONOS.eliminar, () => {
+                if (confirm('¿Estás seguro de que deseas eliminar esta instancia de la biblioteca?')) fila.remove();
+            }));
+
+            puntos.addEventListener('click', evento => {
+                evento.stopPropagation();
+                const estabaAbierto = menu.style.display === 'flex';
+                cerrarMenus();
+                menu.style.display = estabaAbierto ? 'none' : 'flex';
             });
-        });
 
-        document.querySelectorAll('.btn-delete').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (confirm("¿Estás seguro de que deseas eliminar esta instancia de la biblioteca?")) {
-                    btn.closest('.instance-row').remove();
-                }
-            });
-        });
+            acciones.append(seleccion, puntos, menu);
+            fila.append(icono, datos, acciones);
+            return fila;
+        }
 
-        document.querySelectorAll('.btn-info').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                alert("Detalles técnicos de la instancia:\n- Estado: Validado\n- Motor: Minecraft 1.20.1\n- Núcleo: Fabric Loader");
-            });
-        });
+        function renderizarInstancias(instancias) {
+            const fragmento = document.createDocumentFragment();
+            instancias.forEach(instancia => fragmento.append(crearFila(instancia)));
+            contenedorInstancias.replaceChildren(fragmento);
+        }
 
-        // AL EDITAR: Viaja a la pantalla de crear
-        document.querySelectorAll('.btn-edit-instance').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const tarjeta = btn.closest('.instance-row');
-                const nombreActual = tarjeta.querySelector('.row-info-block h3').innerText;
-                window.location.href = 'crear.html?edit=' + encodeURIComponent(nombreActual);
-            });
-        });
+        async function cargarBiblioteca() {
+            try {
+                const resultado = await window.staffAPI.leerManifiesto();
+                if (!resultado?.ok) throw new Error(resultado?.error || 'No se pudo leer el manifiesto.');
+                renderizarInstancias(resultado.servidores);
+            } catch (error) {
+                console.error('[BardoStaff] No se pudo cargar la biblioteca:', error);
+                contenedorInstancias.replaceChildren();
+            }
+        }
 
-        // LÓGICA DE SELECCIÓN MASIVA
+        btnIrCreador.addEventListener('click', () => { window.location.href = 'crear.html'; });
+        document.addEventListener('click', cerrarMenus);
+
         btnModoOrganizar.addEventListener('click', () => {
             modoOrganizarActivo = !modoOrganizarActivo;
-            document.querySelectorAll('.card-checkbox-wrapper').forEach(cb => {
-                cb.style.display = modoOrganizarActivo ? 'flex' : 'none';
+            contenedorInstancias.querySelectorAll('.card-checkbox-wrapper').forEach(control => {
+                control.style.display = modoOrganizarActivo ? 'flex' : 'none';
             });
-            document.querySelectorAll('.btn-three-dots').forEach(dots => {
-                dots.style.display = modoOrganizarActivo ? 'none' : 'flex';
+            contenedorInstancias.querySelectorAll('.btn-three-dots').forEach(control => {
+                control.style.display = modoOrganizarActivo ? 'none' : 'flex';
             });
-            if (modoOrganizarActivo) {
-                document.querySelectorAll('.dots-dropdown-menu').forEach(menu => {
-                    menu.style.display = 'none';
-                });
-            }
+            if (modoOrganizarActivo) cerrarMenus();
             btnEliminarMasivo.style.display = modoOrganizarActivo ? 'flex' : 'none';
             btnModoOrganizar.classList.toggle('is-danger', modoOrganizarActivo);
             btnModoOrganizar.innerHTML = modoOrganizarActivo ? iconoCancelarSeleccion : contenidoOrganizarOriginal;
             btnModoOrganizar.title = modoOrganizarActivo ? 'Salir de organizar' : 'Organizar selección';
             btnModoOrganizar.setAttribute('aria-label', btnModoOrganizar.title);
             if (!modoOrganizarActivo) {
-                document.querySelectorAll('.select-instance-check').forEach(c => c.checked = false);
+                contenedorInstancias.querySelectorAll('.select-instance-check').forEach(control => { control.checked = false; });
             }
         });
 
         btnEliminarMasivo.addEventListener('click', () => {
-            const listaChecks = document.querySelectorAll('.select-instance-check:checked');
-            if (listaChecks.length === 0) return;
-            if (confirm('¿Estás seguro de que deseas eliminar las ' + listaChecks.length + ' instancias seleccionadas en bloque?')) {
-                listaChecks.forEach(ch => ch.closest('.instance-row').remove());
+            const seleccionadas = contenedorInstancias.querySelectorAll('.select-instance-check:checked');
+            if (!seleccionadas.length) return;
+            if (confirm(`¿Estás seguro de que deseas eliminar las ${seleccionadas.length} instancias seleccionadas?`)) {
+                seleccionadas.forEach(control => control.closest('.instance-row').remove());
                 btnModoOrganizar.click();
             }
         });
+
+        cargarBiblioteca();
     </script>
 </body>
 </html>

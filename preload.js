@@ -6,5 +6,8 @@ contextBridge.exposeInMainWorld('staffAPI', {
     },
     subirPizarraNube(datos) {
         return ipcRenderer.invoke('pizarra:subir-nube', datos);
+    },
+    leerManifiesto() {
+        return ipcRenderer.invoke('pizarra:leer-manifiesto');
     }
 });

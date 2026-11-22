@@ -8,6 +8,7 @@ const GITHUB_OWNER = 'NISUAY';
 const GITHUB_REPO = 'bardoclient';
 const GITHUB_MANIFEST_PATH = 'manifiesto.json';
 const GITHUB_CONTENTS_URL = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_MANIFEST_PATH}`;
+const RUTA_MANIFIESTO_LOCAL = path.join(__dirname, GITHUB_MANIFEST_PATH);
 
 
 let ventanaStaff;
@@ -99,6 +100,64 @@ async function obtenerShaRemoto() {
     return archivo.sha;
 }
 
+function normalizarManifiesto(manifiesto) {
+    if (!manifiesto || !Array.isArray(manifiesto.servidores)) {
+        throw new Error('El manifiesto no contiene una colección de servidores válida.');
+    }
+
+    const servidores = manifiesto.servidores
+        .filter(servidor => servidor && typeof servidor === 'object')
+        .map(servidor => ({
+            id: String(servidor.id || '').trim(),
+            nombre: String(servidor.nombre || '').trim(),
+            activo: servidor.activo !== false,
+            versionMinecraft: String(servidor.versionMinecraft || '').trim(),
+            requiereMods: Boolean(servidor.requiereMods),
+            cargadorMods: String(servidor.cargadorMods || 'vanilla').trim()
+        }))
+        .filter(servidor => servidor.id && servidor.nombre && servidor.versionMinecraft);
+
+    if (!servidores.length) throw new Error('El manifiesto no contiene instancias utilizables.');
+    return {
+        actualizacionesLauncher: manifiesto.actualizacionesLauncher || { versionActual: '1.0.0' },
+        servidores
+    };
+}
+
+async function escribirManifiestoLocal(manifiesto) {
+    await fs.promises.writeFile(RUTA_MANIFIESTO_LOCAL, JSON.stringify(manifiesto, null, 2), 'utf8');
+}
+
+async function leerManifiestoLocal() {
+    return normalizarManifiesto(JSON.parse(await fs.promises.readFile(RUTA_MANIFIESTO_LOCAL, 'utf8')));
+}
+
+async function leerManifiestoRemoto() {
+    if (!GITHUB_TOKEN) throw new Error('No hay token de GitHub configurado para consultar el manifiesto remoto.');
+
+    const respuesta = await fetch(GITHUB_CONTENTS_URL, { headers: crearCabecerasGitHub() });
+    if (!respuesta.ok) throw new Error(`GitHub rechazó la lectura del manifiesto (${respuesta.status}).`);
+
+    const archivo = await respuesta.json();
+    if (typeof archivo.content !== 'string') throw new Error('GitHub no devolvió el contenido del manifiesto.');
+    const contenido = Buffer.from(archivo.content.replace(/\s/g, ''), 'base64').toString('utf8');
+    return normalizarManifiesto(JSON.parse(contenido));
+}
+
+async function leerManifiestoDisponible() {
+    try {
+        const manifiesto = await leerManifiestoRemoto();
+        await escribirManifiestoLocal(manifiesto);
+        return { manifiesto, origen: 'remoto' };
+    } catch (errorRemoto) {
+        try {
+            return { manifiesto: await leerManifiestoLocal(), origen: 'local' };
+        } catch (errorLocal) {
+            throw new Error(`No se pudo leer el manifiesto remoto ni la copia local. Remoto: ${errorRemoto.message}`);
+        }
+    }
+}
+
 async function publicarManifiestoEnGitHub(manifiesto) {
     if (!GITHUB_TOKEN) {
         throw new Error('Falta BARDO_GITHUB_TOKEN. Configúralo como variable de entorno antes de iniciar BardoStaff.');
@@ -129,9 +188,18 @@ async function publicarManifiestoEnGitHub(manifiesto) {
 // Persistencia local útil para pruebas sin red.
 ipcMain.handle('pizarra:guardar', async (_evento, datosInstancia) => {
     const manifiesto = crearManifiesto(datosInstancia);
-    const rutaPizarra = path.join(__dirname, GITHUB_MANIFEST_PATH);
-    await fs.promises.writeFile(rutaPizarra, JSON.stringify(manifiesto, null, 2), 'utf8');
-    return { ok: true, ruta: rutaPizarra };
+    await escribirManifiestoLocal(manifiesto);
+    return { ok: true, ruta: RUTA_MANIFIESTO_LOCAL };
+});
+
+ipcMain.handle('pizarra:leer-manifiesto', async () => {
+    try {
+        const { manifiesto, origen } = await leerManifiestoDisponible();
+        return { ok: true, servidores: manifiesto.servidores, origen };
+    } catch (error) {
+        console.error('[CEREBRO STAFF] Error al leer el manifiesto:', error.message);
+        return { ok: false, servidores: [], error: error.message };
+    }
 });
 
 // Publicación asíncrona en GitHub Contents API: crea o actualiza el manifiesto.
@@ -139,6 +207,7 @@ ipcMain.handle('pizarra:subir-nube', async (_evento, datosInstancia) => {
     try {
         const manifiesto = crearManifiesto(datosInstancia);
         const resultado = await publicarManifiestoEnGitHub(manifiesto);
+        await escribirManifiestoLocal(manifiesto);
         return { ok: true, sha: resultado.content?.sha || null };
     } catch (error) {
         console.error('[CEREBRO STAFF] Error al publicar manifiesto:', error.message);
