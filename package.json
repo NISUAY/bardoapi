@@ -1,12 +1,15 @@
 {
-  "name": "bardostaff",
+  "name": "bardoapi",
   "version": "1.0.0",
-  "description": "Panel de Administracion y Control de Instancias para Bardo Client",
+  "description": "API de administracion de instancias para Bardo Client",
   "main": "main.js",
   "scripts": {
     "start": "electron ."
   },
   "devDependencies": {
     "electron": "^44.0.0"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1"
   }
 }

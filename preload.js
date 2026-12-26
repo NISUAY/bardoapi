@@ -1,13 +1,28 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 contextBridge.exposeInMainWorld('staffAPI', {
-    enviarDatosPizarra(datos) {
-        return ipcRenderer.invoke('pizarra:guardar', datos);
+    leerInstancias() { return ipcRenderer.invoke('instancias:leer'); },
+    guardarInstancia(datos) { return ipcRenderer.invoke('instancias:guardar', datos); },
+    seleccionarMrpack() { return ipcRenderer.invoke('mrpack:seleccionar'); },
+    inspeccionarMrpack(ruta) { return ipcRenderer.invoke('mrpack:inspeccionar', ruta); },
+    rutaArchivo(file) {
+        try { return webUtils.getPathForFile(file); } catch { return ''; }
     },
-    subirPizarraNube(datos) {
-        return ipcRenderer.invoke('pizarra:subir-nube', datos);
+    leerAcceso() { return ipcRenderer.invoke('acceso:leer'); },
+    guardarAcceso(acceso) { return ipcRenderer.invoke('acceso:guardar', acceso); },
+    abrirEditor(idInstancia = null) {
+        return ipcRenderer.invoke('ventana:abrir-editor', idInstancia);
     },
-    leerManifiesto() {
-        return ipcRenderer.invoke('pizarra:leer-manifiesto');
+    cerrarEditorGuardado() {
+        return ipcRenderer.invoke('ventana:editor-guardado');
+    },
+    cerrarEditor() {
+        return ipcRenderer.invoke('ventana:cerrar-editor');
+    },
+    onBibliotecaRefrescar(callback) {
+        if (typeof callback !== 'function') return () => {};
+        const listener = () => callback();
+        ipcRenderer.on('biblioteca:refrescar', listener);
+        return () => ipcRenderer.removeListener('biblioteca:refrescar', listener);
     }
 });

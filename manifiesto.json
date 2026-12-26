@@ -5,11 +5,11 @@
   "servidores": [
     {
       "id": "srv_01",
-      "nombre": "Servidor Oficial",
+      "nombre": "Bardo Oficial",
       "activo": true,
-      "versionMinecraft": "1.21.1",
-      "requiereMods": false,
-      "cargadorMods": "vanilla"
+      "versionMinecraft": "1.20.1",
+      "requiereMods": true,
+      "cargadorMods": "fabric"
     }
   ]
 }

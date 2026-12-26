@@ -1,132 +1,378 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bardo Staff - Control Center</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BardoAPI - Control Center</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="app">
 
-    <div class="panel-container">
-        
-        <!-- ENCABEZADO CORPORATIVO -->
-        <header class="panel-header">
-            <div class="header-title-block">
-                <h1>BardoStaff</h1>
-                <span>Panel de Control de Instancias Oficiales</span>
-            </div>
-            <div class="status-indicator">Online</div>
-        </header>
-
-        <!-- CUERPO CENTRAL DE CONFIGURACIÓN -->
-        <main class="panel-main">
-            <div class="config-card">
-                <h2>[ + ] Crear Nueva Instancia / Servidor</h2>
-                
-                <!-- CASILLA: NOMBRE -->
-                <div class="form-group">
-                    <label for="input-nombre">Nombre del Servidor</label>
-                    <input type="text" id="input-nombre" placeholder="Ej: HispaniaCraft, Torneo Semanal..." autocomplete="off">
-                </div>
-
-                <!-- RECUADRO DESPLEGABLE DE VERSIONES MOJANG -->
-                <div class="form-group">
-                    <label for="select-version">Versión de Minecraft</label>
-                    <select id="select-version">
-                        <option value="1.21.1">1.21.1 (Última Estable)</option>
-                        <option value="1.20.1">1.20.1 (Recomendada para Mods)</option>
-                        <option value="1.16.5">1.16.5 (Clásica PvP)</option>
-                    </select>
-                </div>
-
-                <!-- FILA DEL INTERRUPTOR PREMIUM DE MODS -->
-                <div class="switch-row">
-                    <div class="switch-label-block">
-                        <span class="switch-title">Cargador de Mods</span>
-                        <span class="switch-desc">Activa Fabric / Forge para esta instancia</span>
-                    </div>
-                    <!-- El interruptor deslizante de tu idea -->
-                    <label class="premium-switch">
-                        <input type="checkbox" id="toggle-mods">
-                        <span class="slider-round"></span>
-                    </label>
-                </div>
-
-                <!-- MENÚ DESPLEGABLE OCULTO DE MODS (Nace si el switch está prendido) -->
-                <div class="form-group hidden-mod-group" id="mod-loader-block" style="display: none;">
-                    <label for="select-loader">Tipo de Cargador</label>
-                    <select id="select-loader">
-                        <option value="fabric">Fabric Loader</option>
-                        <option value="neoforge">NeoForge</option>
-                        <option value="forge">Forge Legacy</option>
-                    </select>
-                </div>
-
-                <!-- BOTÓN MÁGICO DE ACCIÓN -->
-                <button class="btn-publicar" id="btn-save">
-                    ACTUALIZAR PIZARRA EN LA NUBE
-                </button>
-            </div>
-        </main>
-
+  <header class="app-header">
+    <div class="app-title">
+      <h1>BardoAPI</h1>
+      <span>Panel de control de instancias oficiales</span>
     </div>
+    <nav class="app-tabs" role="tablist" aria-label="Secciones">
+      <button class="app-tab is-active" type="button" role="tab" aria-selected="true" data-view="instancias" data-icon="package"><span>Instancias</span></button>
+      <button class="app-tab" type="button" role="tab" aria-selected="false" data-view="acceso" data-icon="shield-check"><span>Acceso</span></button>
+    </nav>
+  </header>
 
-    <!-- Script de interactividad avanzada y conexión con el Puente -->
-    <script>
-        const toggleMods = document.getElementById('toggle-mods');
-        const modLoaderBlock = document.getElementById('mod-loader-block');
-        
-        // Elementos del formulario
-        const inputNombre = document.getElementById('input-nombre');
-        const selectVersion = document.getElementById('select-version');
-        const selectLoader = document.getElementById('select-loader');
-        const btnSave = document.getElementById('btn-save');
+  <main class="app-main">
 
-        // Escucha el interruptor en vivo para ocultar o mostrar el segundo recuadro
-        toggleMods.addEventListener('change', () => {
-            if (toggleMods.checked) {
-                modLoaderBlock.style.display = 'block';
-            } else {
-                modLoaderBlock.style.display = 'none';
-            }
-        });
+    <!-- ===== MÓDULO 1: INSTANCIAS ===== -->
+    <section class="view is-active" id="view-instancias" role="tabpanel">
+      <div class="view-toolbar">
+        <div>
+          <h2>Instancias</h2>
+          <p>Activas se muestran en BardoClient; las archivadas quedan ocultas y se pueden reciclar.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-nueva" type="button" data-icon="plus" data-size="16"><span>Nueva Instancia</span></button>
+      </div>
 
-        // ESCUCHA EL CLIC EN EL BOTÓN VERDE DE ACCIÓN
-        btnSave.addEventListener('click', async () => {
-            // Empaquetamos el estado de los recuadros desplegables y el interruptor
-            const datosFormulario = {
-                nombre: inputNombre.value.trim(),
-                version: selectVersion.value,
-                llevaMods: toggleMods.checked,
-                cargador: selectLoader.value
-            };
+      <div class="instance-scroll">
+        <section class="group-active">
+          <h3 class="group-title">Activas <span class="count-pill" id="count-activas">0</span></h3>
+          <div class="instance-list" id="list-activas"></div>
+        </section>
+        <section class="group-archived">
+          <h3 class="group-title">Archivadas <span class="count-pill" id="count-archivadas">0</span></h3>
+          <div class="instance-list" id="list-archivadas"></div>
+        </section>
+      </div>
+    </section>
 
-            console.log('[VISUAL STAFF] Despachando datos al puente seguro...', datosFormulario);
-            btnSave.disabled = true; // Congela el botón para evitar doble clic
-            btnSave.innerText = "PROCESANDO CAMBIOS...";
+    <!-- ===== MÓDULO 2: CONTROL DE ACCESO (access.json) ===== -->
+    <section class="view" id="view-acceso" role="tabpanel">
+      <div class="view-toolbar">
+        <div>
+          <h2>Control de acceso</h2>
+          <p>Compatible con cuentas No-Premium y Microsoft. Nicks de 3 a 16 caracteres: letras, números y guion bajo.</p>
+        </div>
+        <button class="btn btn-ghost" id="btn-recargar-acceso" type="button" data-icon="refresh" data-size="16"><span>Recargar</span></button>
+      </div>
 
-            try {
-                // Llamamos a la API expuesta en el preload.js
-                const respuesta = await window.staffAPI.enviarDatosPizarra(datosFormulario);
-                
-                if (respuesta && respuesta.ok) {
-                    btnSave.innerText = "¡PIZARRA ACTUALIZADA EN EL DISCO!";
-                    btnSave.style.backgroundColor = "#242424"; // Cambia a gris sutil de éxito
-                    
-                    // Lo regresamos a la normalidad después de 2 segundos
-                    setTimeout(() => {
-                        btnSave.disabled = false;
-                        btnSave.innerText = "ACTUALIZAR PIZARRA EN LA NUBE";
-                        btnSave.style.backgroundColor = "#3c8527";
-                    }, 2000);
-                }
-            } catch (error) {
-                console.error('[VISUAL STAFF] Error al procesar la actualización:', error);
-                btnSave.disabled = false;
-                btnSave.innerText = "ACTUALIZAR PIZARRA EN LA NUBE";
-            }
-        });
-    </script>
+      <div class="access-grid">
+        <!-- Columna 1: Moderadores -->
+        <article class="access-card">
+          <div class="access-card-head">
+            <h3 data-icon="shield-check" data-size="20"><span>Moderadores (Staff)</span> <span class="count-pill" id="count-mods">0</span></h3>
+          </div>
+          <form class="add-row" id="form-mods" autocomplete="off">
+            <input class="input" id="input-mods" type="text" placeholder="Nick del moderador" maxlength="64" aria-label="Nick del moderador">
+            <button class="btn btn-primary" type="submit">Agregar</button>
+          </form>
+          <ul class="nick-list" id="list-mods"></ul>
+        </article>
+
+        <!-- Columna 2: Jugadores autorizados -->
+        <article class="access-card">
+          <div class="access-card-head">
+            <h3 data-icon="users" data-size="20"><span>Jugadores autorizados</span> <span class="count-pill" id="count-players">0</span></h3>
+            <button class="btn btn-danger" id="btn-desautorizar" type="button" data-icon="trash" data-size="16"><span>Desautorizar a todos</span></button>
+          </div>
+          <form class="add-row" id="form-players" autocomplete="off">
+            <input class="input" id="input-players" type="text" placeholder="Uno o varios nicks separados por coma" aria-label="Nicks de jugadores">
+            <button class="btn btn-primary" type="submit">Agregar</button>
+          </form>
+          <ul class="nick-list" id="list-players"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONTRATO IPC (window.staffAPI, expuesto en preload.js -> main.js)
+   Ya existentes en BardoAPI:
+     leerManifiesto()        -> { ok, servidores:[{ id, nombre, versionMinecraft, requiereMods,
+                                  cargadorMods, versionCargador, visible, logo }], error? }
+   Nuevos que debe implementar main.js:
+     abrirEditor(id | null)  -> abre crear.html (?edit=<id> si hay id)
+     leerAcceso()            -> { ok, moderadores:[string], jugadores:[string], error? }
+     guardarAcceso({ moderadores:[string], jugadores:[string] }) -> { ok, error? }
+   Opcional:
+     onInstanciasActualizadas(callback) -> avisa al renderer cuando el editor guarda
+   ===================================================================== */
+
+const api = window.staffAPI;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+function ipc(nombre, ...args) {
+  if (typeof api?.[nombre] !== 'function') throw Error(`Falta el IPC "${nombre}" (preload.js / main.js).`);
+  return api[nombre](...args);
+}
+
+/* ---------- Íconos Tabler ---------- */
+const ICONOS = {
+  plus: ['M12 5l0 14', 'M5 12l14 0'],
+  x: ['M18 6l-12 12', 'M6 6l12 12'],
+  pencil: ['M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4', 'M13.5 6.5l4 4'],
+  trash: ['M4 7l16 0', 'M10 11l0 6', 'M14 11l0 6', 'M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12', 'M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3'],
+  package: ['M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5', 'M12 12l8 -4.5', 'M12 12l0 9', 'M12 12l-8 -4.5', 'M16 5.25l-8 4.5'],
+  'shield-check': ['M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06', 'M15 19l2 2l4 -4'],
+  users: ['M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', 'M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2', 'M16 3.13a4 4 0 0 1 0 7.75', 'M21 21v-2a4 4 0 0 0 -3 -3.85'],
+  refresh: ['M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4', 'M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4']
+};
+function icono(nombre, tam = 18) {
+  const trazos = ICONOS[nombre].map(d => `<path d="${d}"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>${trazos}</svg>`;
+}
+$$('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', icono(el.dataset.icon, Number(el.dataset.size) || 18)));
+
+/* ---------- Utilidades ---------- */
+function crearEl(tag, clase, texto) {
+  const el = document.createElement(tag);
+  if (clase) el.className = clase;
+  if (texto !== undefined) el.textContent = texto;
+  return el;
+}
+const porNombre = (a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' });
+
+let toastTimer;
+function toast(msg, tipo = 'ok') {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast is-visible is-' + tipo;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('is-visible'), tipo === 'error' ? 6000 : 3500);
+}
+
+/* ---------- Pestañas ---------- */
+let vistaActual = 'instancias';
+$$('.app-tab').forEach(tab => tab.onclick = () => {
+  vistaActual = tab.dataset.view;
+  $$('.app-tab').forEach(t => {
+    t.classList.toggle('is-active', t === tab);
+    t.setAttribute('aria-selected', String(t === tab));
+  });
+  $$('.view').forEach(v => v.classList.toggle('is-active', v.id === 'view-' + vistaActual));
+  if (vistaActual === 'acceso') cargarAcceso(); else cargarInstancias();
+});
+
+/* =====================================================================
+   MÓDULO 1: INSTANCIAS
+   ===================================================================== */
+let instancias = [];
+
+function textoCargador(s) {
+  if (!s.requiereMods) return 'Vanilla';
+  const nombres = { fabric: 'Fabric', neoforge: 'NeoForge', forge: 'Forge' };
+  return [nombres[s.cargadorMods] || s.cargadorMods, s.versionCargador].filter(Boolean).join(' ');
+}
+
+function crearFila(s) {
+  const fila = crearEl('div', 'instance-row');
+  const ico = crearEl('div', 'instance-icon');
+  if (s.logo) {
+    const img = crearEl('img');
+    img.src = s.logo;
+    img.alt = '';
+    ico.append(img);
+  } else {
+    ico.innerHTML = icono('package', 22);
+  }
+  const info = crearEl('div', 'instance-info');
+  info.append(crearEl('div', 'instance-name', s.nombre || '(sin nombre)'), crearEl('div', 'instance-id', s.id));
+  const badge = crearEl('span', 'badge', `${s.versionMinecraft || '?'} · ${textoCargador(s)}`);
+  const btn = crearEl('button', 'btn');
+  btn.type = 'button';
+  btn.innerHTML = icono('pencil', 16);
+  btn.append(crearEl('span', '', 'Editar'));
+  btn.onclick = () => abrirEditor(s.id);
+  fila.append(ico, info, badge, btn);
+  return fila;
+}
+
+function renderInstancias() {
+  const activas = instancias.filter(s => s.visible !== false).sort((a, b) => porNombre(a.nombre || '', b.nombre || ''));
+  const archivadas = instancias.filter(s => s.visible === false).sort((a, b) => porNombre(a.nombre || '', b.nombre || ''));
+  $('#count-activas').textContent = activas.length;
+  $('#count-archivadas').textContent = archivadas.length;
+  $('#list-activas').replaceChildren(...(activas.length ? activas.map(crearFila) : [crearEl('div', 'empty-box', 'No hay instancias activas. Crea una con "Nueva Instancia".')]));
+  $('#list-archivadas').replaceChildren(...(archivadas.length ? archivadas.map(crearFila) : [crearEl('div', 'empty-box', 'No hay instancias archivadas.')]));
+}
+
+async function cargarInstancias() {
+  try {
+    const r = await ipc('leerManifiesto');
+    if (!r?.ok) throw Error(r?.error || 'No se pudo leer el manifiesto.');
+    instancias = Array.isArray(r.servidores) ? r.servidores : [];
+    renderInstancias();
+  } catch (e) { console.error(e); toast(e.message, 'error'); }
+}
+
+async function abrirEditor(id) {
+  try { await ipc('abrirEditor', id ?? null); }
+  catch (e) { console.error(e); toast(e.message, 'error'); }
+}
+
+$('#btn-nueva').onclick = () => abrirEditor(null);
+
+/* =====================================================================
+   MÓDULO 2: CONTROL DE ACCESO (access.json)
+   ===================================================================== */
+const NICK_RE = /^[A-Za-z0-9_]{3,16}$/;
+let acceso = { moderadores: [], jugadores: [] };
+let accesoCargado = false;   // sin lectura exitosa no se permite escribir (evita pisar access.json con listas vacías)
+let cola = Promise.resolve();
+
+function parseNicks(texto) {
+  const vistos = new Set(), validos = [], invalidos = [];
+  for (const n of texto.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean)) {
+    const k = n.toLowerCase();
+    if (vistos.has(k)) continue;
+    vistos.add(k);
+    (NICK_RE.test(n) ? validos : invalidos).push(n);
+  }
+  return { validos, invalidos };
+}
+
+function normalizarLista(lista) {
+  const vistos = new Set();
+  return (Array.isArray(lista) ? lista : [])
+    .filter(n => typeof n === 'string').map(n => n.trim()).filter(n => n && !vistos.has(n.toLowerCase()) && vistos.add(n.toLowerCase()))
+    .sort(porNombre);
+}
+
+function crearItemNick(nick, alQuitar) {
+  const li = crearEl('li', 'nick-item');
+  const btn = crearEl('button', 'btn btn-ghost btn-icon is-danger');
+  btn.type = 'button';
+  btn.title = 'Quitar';
+  btn.setAttribute('aria-label', 'Quitar ' + nick);
+  btn.innerHTML = icono('x', 16);
+  btn.onclick = () => alQuitar(nick);
+  li.append(crearEl('span', '', nick), btn);
+  return li;
+}
+
+function renderAcceso() {
+  const { moderadores, jugadores } = acceso;
+  $('#count-mods').textContent = moderadores.length;
+  $('#count-players').textContent = jugadores.length;
+  $('#list-mods').replaceChildren(...(moderadores.length
+    ? moderadores.map(n => crearItemNick(n, quitarModerador))
+    : [crearEl('li', 'empty-box', accesoCargado ? 'Sin moderadores.' : 'No se pudo cargar access.json.')]));
+  $('#list-players').replaceChildren(...(jugadores.length
+    ? jugadores.map(n => crearItemNick(n, quitarJugador))
+    : [crearEl('li', 'empty-box', accesoCargado ? 'Sin jugadores autorizados.' : 'No se pudo cargar access.json.')]));
+  $$('#view-acceso .add-row input, #view-acceso .add-row button').forEach(el => el.disabled = !accesoCargado);
+  $('#btn-desautorizar').disabled = !accesoCargado || !jugadores.length;
+  if (!jugadores.length) resetConfirmacion();
+}
+
+async function cargarAcceso() {
+  try {
+    const r = await ipc('leerAcceso');
+    if (!r?.ok) throw Error(r?.error || 'No se pudo leer access.json.');
+    acceso = { moderadores: normalizarLista(r.moderadores), jugadores: normalizarLista(r.jugadores) };
+    accesoCargado = true;
+  } catch (e) {
+    console.error(e);
+    accesoCargado = false;
+    toast(e.message, 'error');
+  }
+  renderAcceso();
+}
+
+/* Toda modificación se guarda en cola y se revierte si el IPC falla. */
+function mutar(cambio, msgOk) {
+  const p = cola.then(async () => {
+    const previo = acceso;
+    const siguiente = cambio(previo);
+    acceso = siguiente;
+    renderAcceso();
+    try {
+      const r = await ipc('guardarAcceso', { moderadores: siguiente.moderadores, jugadores: siguiente.jugadores });
+      if (!r?.ok) throw Error(r?.error || 'No se pudo guardar access.json.');
+      if (msgOk) toast(msgOk, 'ok');
+      return true;
+    } catch (e) {
+      console.error(e);
+      acceso = previo;
+      renderAcceso();
+      toast(e.message, 'error');
+      return false;
+    }
+  });
+  cola = p;
+  return p;
+}
+
+const tiene = (lista, nick) => lista.some(n => n.toLowerCase() === nick.toLowerCase());
+
+async function agregar(clave, input) {
+  if (!accesoCargado) return;
+  const { validos, invalidos } = parseNicks(input.value);
+  if (!validos.length && !invalidos.length) return;
+  const mods = acceso.moderadores, actual = acceso[clave];
+  let nuevos = validos.filter(n => !tiene(actual, n));
+  const repetidos = validos.length - nuevos.length;
+  let yaMods = 0;
+  if (clave === 'jugadores') {
+    const antes = nuevos.length;
+    nuevos = nuevos.filter(n => !tiene(mods, n));
+    yaMods = antes - nuevos.length;
+  }
+  const avisos = [];
+  if (invalidos.length) avisos.push(`Nick inválido: ${invalidos.join(', ')}`);
+  if (repetidos) avisos.push(`${repetidos} ya estaba${repetidos > 1 ? 'n' : ''} en la lista`);
+  if (yaMods) avisos.push(`${yaMods} ya es moderador`);
+
+  if (!nuevos.length) {
+    input.value = invalidos.join(', ');
+    toast(avisos.join(' · ') || 'Nada que agregar.', 'warn');
+    return;
+  }
+  const ok = await mutar(
+    s => ({ ...s, [clave]: [...s[clave], ...nuevos].sort(porNombre) }),
+    avisos.length ? null : (nuevos.length === 1 ? `${nuevos[0]} agregado.` : `${nuevos.length} nicks agregados.`)
+  );
+  if (!ok) return;
+  input.value = invalidos.join(', ');
+  if (avisos.length) toast(`${nuevos.length} agregado${nuevos.length > 1 ? 's' : ''}. ${avisos.join(' · ')}`, 'warn');
+}
+
+const quitarModerador = nick => mutar(s => ({ ...s, moderadores: s.moderadores.filter(n => n !== nick) }), `${nick} quitado de moderadores.`);
+const quitarJugador = nick => mutar(s => ({ ...s, jugadores: s.jugadores.filter(n => n !== nick) }), `${nick} desautorizado.`);
+
+$('#form-mods').onsubmit = e => { e.preventDefault(); agregar('moderadores', $('#input-mods')); };
+$('#form-players').onsubmit = e => { e.preventDefault(); agregar('jugadores', $('#input-players')); };
+$('#btn-recargar-acceso').onclick = cargarAcceso;
+
+/* "Desautorizar a todos": doble confirmación para evitar borrados accidentales. */
+const btnDesautorizar = $('#btn-desautorizar');
+let confirmTimer = null;
+function resetConfirmacion() {
+  clearTimeout(confirmTimer);
+  confirmTimer = null;
+  btnDesautorizar.classList.remove('is-confirm');
+  btnDesautorizar.querySelector('span').textContent = 'Desautorizar a todos';
+}
+btnDesautorizar.onclick = () => {
+  if (!btnDesautorizar.classList.contains('is-confirm')) {
+    btnDesautorizar.classList.add('is-confirm');
+    btnDesautorizar.querySelector('span').textContent = `¿Seguro? Pulsa de nuevo (${acceso.jugadores.length})`;
+    confirmTimer = setTimeout(resetConfirmacion, 4000);
+    return;
+  }
+  resetConfirmacion();
+  mutar(s => ({ ...s, jugadores: [] }), 'Todos los jugadores fueron desautorizados. Los moderadores no se tocaron.');
+};
+
+/* ---------- Arranque ---------- */
+window.addEventListener('focus', () => { if (vistaActual === 'instancias') cargarInstancias(); });
+try { api?.onInstanciasActualizadas?.(cargarInstancias); } catch (e) { console.error(e); }
+renderAcceso();
+cargarInstancias();
+cargarAcceso();
+</script>
 </body>
 </html>
