@@ -10,6 +10,118 @@
       "versionMinecraft": "1.20.1",
       "requiereMods": true,
       "cargadorMods": "fabric"
+    },
+    {
+      "id": "ins_hispaniacraft_8ced79",
+      "nombre": "Hispaniacraft",
+      "activo": true,
+      "versionMinecraft": "26.4.1",
+      "requiereMods": true,
+      "cargadorMods": "fabric-loader"
+    }
+  ],
+  "version": 1,
+  "instancias": [
+    {
+      "id": "srv_01",
+      "nombre": "Bardo Oficial",
+      "mcVersion": "1.20.1",
+      "loader": "fabric",
+      "loaderVersion": "",
+      "iconUrl": "",
+      "visible": true,
+      "downloadUrl": "",
+      "hash": "",
+      "overridesUrl": "",
+      "overridesHash": "",
+      "files": [],
+      "overrides": []
+    },
+    {
+      "id": "ins_hispaniacraft_8ced79",
+      "nombre": "Hispaniacraft",
+      "mcVersion": "26.4.1",
+      "loader": "fabric-loader",
+      "loaderVersion": "0.20.1",
+      "iconUrl": "",
+      "visible": true,
+      "downloadUrl": "",
+      "hash": "",
+      "files": [
+        {
+          "path": "mods/fancymenu_fabric_3.11.3_MC_26.4.jar",
+          "download": "https://cdn.modrinth.com/data/Wq5SjeWM/versions/cLOj8Pui/fancymenu_fabric_3.11.3_MC_26.4.jar",
+          "sha1": "1e7b36e2a24b6add3c373bb398b5b0886af26315",
+          "sha512": "85564505dfca8b962349f8220f8f18047c00d32a74942fd8dcd5d7837de3c4997d4909902179f3b745a662c3613d5d1f20fdc7f3ec810912a006cbf2a6cf59f4"
+        },
+        {
+          "path": "mods/konkrete_fabric_1.11.2_MC_26.4.jar",
+          "download": "https://cdn.modrinth.com/data/J81TRJWm/versions/2KT0NPL6/konkrete_fabric_1.11.2_MC_26.4.jar",
+          "sha1": "2a70089a550694d898543615062e7845fa5fabcf",
+          "sha512": "c5575aebdc259fcbb2bb7d85665527cbbce6e3d62b2249bdf4adecb9290ba2656ca978be85364883b159fa78a646e22227702bf0c47b68cb79b3bf5ebf976a53"
+        },
+        {
+          "path": "mods/fabric-api-0.170.1+26.4.1.jar",
+          "download": "https://cdn.modrinth.com/data/P7dR8mSH/versions/PBs6hru1/fabric-api-0.170.1%2B26.4.1.jar",
+          "sha1": "d78a69488620b6a8b3cd890c750adc2ebd03b312",
+          "sha512": "376b56e67cd1fba6d07580b5fe905e7a8ae9b624aa19ea5014cee05e077c72153f50a03b6c23dc8f3f28069c86418260149201a787eb21a7aed4c07852d0f5f4"
+        },
+        {
+          "path": "mods/melody_fabric_1.0.18_MC_26.4.jar",
+          "download": "https://cdn.modrinth.com/data/CVT4pFB2/versions/UW6R0daK/melody_fabric_1.0.18_MC_26.4.jar",
+          "sha1": "7bb01a13fee43f2129b53ce3658c63544f464d32",
+          "sha512": "c16248fbe364e2aec83e6be1afba4c942219ac37f9ff9574d38ebbddb6dd070048c573870633b625231e7febce88b8a522c5ff13e82d9b35170e7654954b3eca"
+        },
+        {
+          "path": "mods/drippyloadingscreen_fabric_3.2.1_MC_26.4.jar",
+          "download": "https://cdn.modrinth.com/data/v3CYg2V9/versions/wuS6gxaH/drippyloadingscreen_fabric_3.2.1_MC_26.4.jar",
+          "sha1": "297e2804f17c807df398a256071ee484d56bdedf",
+          "sha512": "b04dc611e3519c82bc7e305e2187082813d09481b6cbb742017e9726af4f7dfda75ffb7881b196cf922d27bf43cb3e63cf5b24ef838ff0a8c0349f74ea49e840"
+        },
+        {
+          "path": "mods/sodium-fabric-0.9.4+mc26.4.jar",
+          "download": "https://cdn.modrinth.com/data/AANobbMI/versions/Q5eO2uNw/sodium-fabric-0.9.4%2Bmc26.4.jar",
+          "sha1": "db5d21e783f2cf8d8beaaca2e4e41acf39368463",
+          "sha512": "e4dea8840af5397584f0b665b6acc551ce0170e41f47428b11f18755269203c7ab3133d89e171ea28af14dfdad279e328252246e7d1d137315e258df6cb3f391"
+        }
+      ],
+      "overrides": [
+        "overrides/config/sodium-fingerprint.json",
+        "overrides/config/sodium-mixins.properties",
+        "overrides/config/sodium-options.json",
+        "overrides/config/fancymenu/customizablemenus.txt",
+        "overrides/config/fancymenu/custom_gui_screens.txt",
+        "overrides/config/fancymenu/legacy_checklist.txt",
+        "overrides/config/fancymenu/options.txt",
+        "overrides/config/fancymenu/user_variables.db",
+        "overrides/config/fancymenu/ui_themes/cherry_blossom.json",
+        "overrides/config/fancymenu/ui_themes/cozy_campfire.json",
+        "overrides/config/fancymenu/ui_themes/dark.json",
+        "overrides/config/fancymenu/ui_themes/dark_high_contrast.json",
+        "overrides/config/fancymenu/ui_themes/light.json",
+        "overrides/config/fancymenu/ui_themes/light_high_contrast.json",
+        "overrides/config/fancymenu/ui_themes/pumpkin_soup.json",
+        "overrides/config/fancymenu/ui_themes/purple_void.json",
+        "overrides/config/fancymenu/ui_themes/spooky_season.json",
+        "overrides/config/fancymenu/layout_editor/widgets/element_layer_control.lewidget",
+        "overrides/config/fancymenu/customization/creditos_hispania_layout.txt",
+        "overrides/config/fancymenu/customization/join_multiplayer_screen_layout.txt",
+        "overrides/config/fancymenu/customization/loadingmenu.txt",
+        "overrides/config/fancymenu/customization/title_screen_layout.txt",
+        "overrides/config/fancymenu/assets/hispaniaimagotipo.png",
+        "overrides/config/fancymenu/assets/hispaniaisotipo.png",
+        "overrides/config/fancymenu/assets/hispanialogotipo.png",
+        "overrides/config/fancymenu/assets/imagotipo2.png",
+        "overrides/config/fancymenu/assets/isotipo2.png",
+        "overrides/config/fancymenu/assets/isotipo3.png",
+        "overrides/config/fancymenu/assets/minecraft_title.png",
+        "overrides/config/fancymenu/assets/integrantes/face_angel.png",
+        "overrides/config/fancymenu/assets/integrantes/face_leon3lmc.png",
+        "overrides/config/fancymenu/assets/integrantes/face_nisuay.png",
+        "overrides/config/drippyloadingscreen/options.txt"
+      ],
+      "overridesUrl": "https://raw.githubusercontent.com/NISUAY/bardoapi/main/overrides/ins_hispaniacraft_8ced79-overrides.zip",
+      "overridesHash": "c0703b5b9fb907fc6be2330fd4d26f0a97977c051fba1d2a67b1e5e95d1403bb"
     }
   ]
 }
