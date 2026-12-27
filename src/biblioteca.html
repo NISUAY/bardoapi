@@ -74,11 +74,34 @@
       const card = document.createElement('article');
       card.className = 'staff-instance-card' + (archivada ? ' is-archived' : '');
       const descripcion = 'Minecraft ' + (instancia.mcVersion || instancia.versionMinecraft || '—') + ' · ' + nombreCargador(instancia);
-      card.innerHTML = '<div class="staff-instance-icon">' + ICON_INSTANCE + '</div><div class="staff-instance-data"><h3></h3><p></p><span class="staff-instance-id"></span></div><div class="staff-instance-actions"><span class="instance-status-badge ' + (archivada ? 'is-archived' : '') + '">' + (archivada ? 'Archivada' : 'Activa') + '</span><button type="button">Editar</button></div>';
+      card.innerHTML = '<div class="staff-instance-icon">' + ICON_INSTANCE + '</div><div class="staff-instance-data"><h3></h3><p></p><span class="staff-instance-id"></span></div><div class="staff-instance-actions"><span class="instance-status-badge ' + (archivada ? 'is-archived' : '') + '">' + (archivada ? 'Archivada' : 'Activa') + '</span><button class="instance-edit-action" type="button">Editar</button><button class="instance-delete-action" type="button">Eliminar</button></div>';
       card.querySelector('h3').textContent = instancia.nombre || 'Instancia sin nombre';
       card.querySelector('p').textContent = descripcion;
       card.querySelector('.staff-instance-id').textContent = instancia.id || 'sin-id';
-      card.querySelector('button').addEventListener('click', () => window.staffAPI.abrirEditor(instancia.id).catch(error => console.error('[BardoAPI] No se pudo abrir el editor:', error)));
+      card.querySelector('.instance-edit-action').addEventListener('click', () => window.staffAPI.abrirEditor(instancia.id).catch(error => console.error('[BardoAPI] No se pudo abrir el editor:', error)));
+      const eliminar = card.querySelector('.instance-delete-action');
+      eliminar.addEventListener('click', async () => {
+        if (!eliminar.dataset.confirmar) {
+          eliminar.dataset.confirmar = 'true';
+          eliminar.textContent = 'Confirmar';
+          setTimeout(() => {
+            delete eliminar.dataset.confirmar;
+            eliminar.textContent = 'Eliminar';
+          }, 3500);
+          return;
+        }
+        eliminar.disabled = true;
+        const respuesta = await window.staffAPI.eliminarInstancia(instancia.id);
+        if (!respuesta?.ok) {
+          eliminar.disabled = false;
+          delete eliminar.dataset.confirmar;
+          eliminar.textContent = 'Eliminar';
+          avisar(respuesta?.error || 'No se pudo eliminar la instancia.', 'error');
+          return;
+        }
+        avisar('Instancia eliminada del manifiesto');
+        await cargarInstancias();
+      });
       return card;
     }
     function pintarInstancias(instancias) {

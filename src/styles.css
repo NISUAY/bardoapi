@@ -1219,6 +1219,9 @@ input:checked + .slider-round:before { transform: translateX(20px); }
     font-weight: 800;
 }
 .staff-instance-actions button:hover { color: #fff; text-decoration: underline; }
+.staff-instance-actions .instance-delete-action { color: #ca7676; }
+.staff-instance-actions .instance-delete-action:hover { color: #ef8a8a; }
+.staff-instance-actions .instance-delete-action:disabled { cursor: wait; opacity: .55; }
 
 .access-view { overflow: auto; padding: 0 30px 30px; }
 .access-view::-webkit-scrollbar { width: 7px; }

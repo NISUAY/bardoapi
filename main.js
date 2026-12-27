@@ -7,14 +7,9 @@ const AdmZip = require('adm-zip');
 app.setName('BardoAPI');
 app.setAppUserModelId('com.bardoclient.api');
 const NOMBRE_APLICACION = 'BardoAPI';
-const GITHUB_TOKEN = process.env.BARDO_GITHUB_TOKEN || '';
-const GITHUB_OWNER = 'NISUAY';
-const GITHUB_REPO = 'bardoclient';
-const GITHUB_API_BASE = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO + '/contents/';
-const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/' + GITHUB_OWNER + '/' + GITHUB_REPO + '/main/';
-const ARCHIVO_INSTANCIAS = 'instancias.json';
+const RUTA_CONFIG_LOCAL = path.join(__dirname, 'config.local.json');
+const ARCHIVO_MANIFIESTO = 'manifiesto.json';
 const ARCHIVO_ACCESO = 'access.json';
-const ARCHIVO_INSTANCIAS_LEGADO = 'manifiesto.json';
 const DIRECTORIO_DATOS = path.join(app.getPath('userData'), 'staff-cache');
 const MAX_ARCHIVO_BYTES = 90 * 1024 * 1024;
 const OVERRIDES_PERMITIDOS = new Set(['mods', 'config', 'resourcepacks', 'shaderpacks', 'kubejs', 'scripts', 'defaultconfigs', 'datapacks']);
@@ -55,27 +50,50 @@ async function abrirEditorInstancia(parent, idInstancia = null) {
     await ventanaEditor.loadFile(path.join(__dirname, 'src', 'crear.html'), { query: id ? { edit: id } : {} });
 }
 
-function headersGitHub() {
+function obtenerConfiguracionGitHub(requerirToken = false) {
+    let config;
+    try { config = JSON.parse(fs.readFileSync(RUTA_CONFIG_LOCAL, 'utf8')); }
+    catch { throw new Error('Falta config.local.json. Cópialo desde config.example.json y configura GitHub.'); }
+    const owner = String(config.owner || '').trim();
+    const repo = String(config.repo || '').trim();
+    const branch = String(config.branch || 'main').trim();
+    const githubToken = String(config.githubToken || '').trim();
+    if (!owner || !repo || !branch) throw new Error('config.local.json debe incluir owner, repo y branch.');
+    if (requerirToken && (!githubToken || githubToken === 'PEGAR_NUEVO_TOKEN_AQUI')) {
+        throw new Error('Falta configurar githubToken en config.local.json.');
+    }
+    return { owner, repo, branch, githubToken };
+}
+function urlContenido(nombre, config) {
+    return 'https://api.github.com/repos/' + encodeURIComponent(config.owner) + '/' + encodeURIComponent(config.repo) +
+        '/contents/' + String(nombre).split('/').map(encodeURIComponent).join('/');
+}
+function urlRaw(nombre, config) {
+    return 'https://raw.githubusercontent.com/' + encodeURIComponent(config.owner) + '/' + encodeURIComponent(config.repo) +
+        '/' + encodeURIComponent(config.branch) + '/' + String(nombre).split('/').map(encodeURIComponent).join('/');
+}
+function headersGitHub(config) {
     const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': NOMBRE_APLICACION };
-    if (GITHUB_TOKEN) headers.Authorization = 'Bearer ' + GITHUB_TOKEN;
+    if (config.githubToken && config.githubToken !== 'PEGAR_NUEVO_TOKEN_AQUI') headers.Authorization = 'Bearer ' + config.githubToken;
     return headers;
 }
 function rutaLocal(nombre) { return path.join(DIRECTORIO_DATOS, nombre); }
 async function asegurarCache() { await fs.promises.mkdir(DIRECTORIO_DATOS, { recursive: true }); }
 async function leerArchivoRemoto(nombre) {
-    const respuesta = await fetch(GITHUB_API_BASE + encodeURIComponent(nombre), { headers: headersGitHub(), cache: 'no-store' });
+    const config = obtenerConfiguracionGitHub(false);
+    const respuesta = await fetch(urlContenido(nombre, config) + '?ref=' + encodeURIComponent(config.branch), { headers: headersGitHub(config), cache: 'no-store' });
     if (respuesta.status === 404) return null;
     if (!respuesta.ok) throw new Error('GitHub rechazó la lectura de ' + nombre + ' (' + respuesta.status + ').');
     const archivo = await respuesta.json();
     return { sha: archivo.sha, data: Buffer.from(String(archivo.content || '').replace(/\s/g, ''), 'base64').toString('utf8') };
 }
 async function escribirArchivoRemoto(nombre, contenido, mensaje) {
-    if (!GITHUB_TOKEN) throw new Error('Falta BARDO_GITHUB_TOKEN. Configúralo antes de publicar.');
+    const config = obtenerConfiguracionGitHub(true);
     const actual = await leerArchivoRemoto(nombre);
-    const cuerpo = { message: mensaje, content: Buffer.from(contenido).toString('base64') };
+    const cuerpo = { message: mensaje, content: Buffer.from(contenido).toString('base64'), branch: config.branch };
     if (actual?.sha) cuerpo.sha = actual.sha;
-    const respuesta = await fetch(GITHUB_API_BASE + nombre.split('/').map(encodeURIComponent).join('/'), {
-        method: 'PUT', headers: headersGitHub(), body: JSON.stringify(cuerpo)
+    const respuesta = await fetch(urlContenido(nombre, config), {
+        method: 'PUT', headers: headersGitHub(config), body: JSON.stringify(cuerpo)
     });
     if (!respuesta.ok) {
         const detalle = await respuesta.json().catch(() => ({}));
@@ -111,6 +129,8 @@ function normalizarInstancia(valor) {
         id, nombre, mcVersion: mcVersion || '—', loader, loaderVersion: String(valor.loaderVersion || '').trim(),
         iconUrl: String(valor.iconUrl || '').trim(), visible: valor.visible ?? valor.activo !== false,
         downloadUrl: String(valor.downloadUrl || '').trim(), hash: String(valor.hash || '').trim(),
+        overridesUrl: String(valor.overridesUrl || '').trim(),
+        overridesHash: String(valor.overridesHash || '').trim(),
         files: Array.isArray(valor.files) ? valor.files.map(file => ({
             path: String(file?.path || ''), download: String(file?.download || ''),
             sha1: String(file?.sha1 || ''), sha512: String(file?.sha512 || '')
@@ -119,20 +139,20 @@ function normalizarInstancia(valor) {
     };
 }
 async function leerInstancias() {
-    const documento = await leerJson(ARCHIVO_INSTANCIAS, () => ({ version: 1, instancias: [] }));
-    let fuente = Array.isArray(documento.instancias) ? documento.instancias : (Array.isArray(documento.servidores) ? documento.servidores : []);
-    // Migración de lectura: conserva visibles las instancias publicadas con el manifiesto previo
-    // hasta que la primera edición cree instancias.json.
-    if (!fuente.length) {
-        const legado = await leerJson(ARCHIVO_INSTANCIAS_LEGADO, () => ({ servidores: [] }));
-        fuente = Array.isArray(legado.servidores) ? legado.servidores : [];
-    }
+    const documento = await leerJson(ARCHIVO_MANIFIESTO, () => ({ version: 1, instancias: [] }));
+    const fuente = Array.isArray(documento.instancias) ? documento.instancias : (Array.isArray(documento.servidores) ? documento.servidores : []);
     return fuente.map(normalizarInstancia).filter(Boolean);
 }
 async function guardarInstancias(instancias) {
-    const documento = { version: 1, instancias };
-    await escribirArchivoRemoto(ARCHIVO_INSTANCIAS, JSON.stringify(documento, null, 2), 'Actualizar instancias desde BardoAPI');
-    await escribirJsonLocal(ARCHIVO_INSTANCIAS, documento);
+    const previo = await leerJson(ARCHIVO_MANIFIESTO, () => ({}));
+    const servidoresCompatibles = instancias.map(instancia => ({
+        id: instancia.id, nombre: instancia.nombre, activo: instancia.visible,
+        versionMinecraft: instancia.mcVersion, requiereMods: instancia.loader !== 'vanilla',
+        cargadorMods: instancia.loader
+    }));
+    const documento = { ...previo, version: 1, instancias, servidores: servidoresCompatibles };
+    await escribirArchivoRemoto(ARCHIVO_MANIFIESTO, JSON.stringify(documento, null, 2), 'Actualizar manifiesto desde BardoAPI');
+    await escribirJsonLocal(ARCHIVO_MANIFIESTO, documento);
 }
 function normalizarAcceso(valor) {
     const limpiar = lista => [...new Set((Array.isArray(lista) ? lista : []).map(nick => String(nick).trim()).filter(nick => NICK_VALIDO.test(nick)))];
@@ -195,12 +215,14 @@ function inspeccionarMrpack(ruta) {
         overrides: datos.overrides
     };
 }
-function empaquetarMrpackSeguro(rutaMrpack) {
+function empaquetarOverridesSeguro(rutaMrpack) {
     const datos = leerIndiceMrpack(rutaMrpack);
     const origen = new AdmZip(rutaMrpack);
     const destino = new AdmZip();
-    destino.addFile('modrinth.index.json', Buffer.from(JSON.stringify(datos.indice, null, 2), 'utf8'));
-    for (const nombre of datos.overrides) destino.addFile(nombre, origen.getEntry(nombre).getData());
+    for (const nombre of datos.overrides) {
+        const relativo = nombre.slice('overrides/'.length);
+        destino.addFile(relativo, origen.getEntry(nombre).getData());
+    }
     const buffer = destino.toBuffer();
     if (buffer.length > MAX_ARCHIVO_BYTES) throw new Error('El paquete supera 90 MB. Reduce los overrides antes de publicar.');
     return { buffer, datos };
@@ -221,6 +243,20 @@ ipcMain.handle('ventana:abrir-editor', async (evento, id) => { await abrirEditor
 ipcMain.handle('ventana:cerrar-editor', evento => { const editor = BrowserWindow.fromWebContents(evento.sender); if (editor && editor === ventanaEditor) editor.close(); return { ok: true }; });
 ipcMain.handle('ventana:editor-guardado', evento => { const editor = BrowserWindow.fromWebContents(evento.sender); if (!editor || editor !== ventanaEditor) return { ok: false }; ventanaStaff?.webContents.send('biblioteca:refrescar'); editor.close(); return { ok: true }; });
 ipcMain.handle('instancias:leer', async () => { try { return { ok: true, instancias: await leerInstancias() }; } catch (error) { return { ok: false, instancias: [], error: error.message }; } });
+ipcMain.handle('instancias:eliminar', async (_evento, idInstancia) => {
+    try {
+        const id = String(idInstancia || '').trim();
+        if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) throw new Error('El ID de la instancia no es válido.');
+        const instancias = await leerInstancias();
+        const instancia = instancias.find(actual => actual.id === id);
+        if (!instancia) throw new Error('La instancia ya no existe o fue eliminada.');
+        await guardarInstancias(instancias.filter(actual => actual.id !== id));
+        return { ok: true, id, nombre: instancia.nombre };
+    } catch (error) {
+        console.error('[BardoAPI] Error al eliminar instancia:', error.message);
+        return { ok: false, error: error.message || 'No se pudo eliminar la instancia.' };
+    }
+});
 ipcMain.handle('mrpack:seleccionar', seleccionarMrpack);
 ipcMain.handle('mrpack:inspeccionar', async (_evento, ruta) => { try { return inspeccionarMrpack(ruta); } catch (error) { return { ok: false, error: error.message }; } });
 ipcMain.handle('instancias:guardar', async (_evento, datos) => {
@@ -236,15 +272,24 @@ ipcMain.handle('instancias:guardar', async (_evento, datos) => {
         let hash = existente?.hash || '';
         let files = existente?.files || [];
         let overrides = existente?.overrides || [];
+        let overridesUrl = existente?.overridesUrl || '';
+        let overridesHash = existente?.overridesHash || '';
         if (datos?.rutaMrpack) {
             inspeccion = inspeccionarMrpack(datos.rutaMrpack);
-            paquete = empaquetarMrpackSeguro(inspeccion.ruta);
-            hash = crypto.createHash('sha256').update(paquete.buffer).digest('hex');
-            const archivoMrpack = 'instances/' + id + '/' + hash + '.mrpack';
-            await escribirArchivoRemoto(archivoMrpack, paquete.buffer, 'Publicar modpack de ' + nombre);
-            downloadUrl = GITHUB_RAW_BASE + archivoMrpack;
+            paquete = empaquetarOverridesSeguro(inspeccion.ruta);
             files = paquete.datos.archivos;
             overrides = paquete.datos.overrides;
+            downloadUrl = '';
+            hash = '';
+            overridesUrl = '';
+            overridesHash = '';
+            if (overrides.length) {
+                overridesHash = crypto.createHash('sha256').update(paquete.buffer).digest('hex');
+                const archivoOverrides = 'overrides/' + id + '-overrides.zip';
+                await escribirArchivoRemoto(archivoOverrides, paquete.buffer, 'Actualizar overrides de ' + nombre);
+                const config = obtenerConfiguracionGitHub(true);
+                overridesUrl = urlRaw(archivoOverrides, config);
+            }
         } else if (!existente) {
             throw new Error('Selecciona un archivo .mrpack antes de guardar una instancia nueva.');
         }
@@ -253,13 +298,14 @@ ipcMain.handle('instancias:guardar', async (_evento, datos) => {
         if (icono) {
             const archivoIcono = 'instances/' + id + '/icon.' + icono.extension;
             await escribirArchivoRemoto(archivoIcono, icono.data, 'Actualizar icono de ' + nombre);
-            iconUrl = GITHUB_RAW_BASE + archivoIcono;
+            iconUrl = urlRaw(archivoIcono, obtenerConfiguracionGitHub(true));
         }
         const entrada = {
             id, nombre, mcVersion: inspeccion?.mcVersion || existente.mcVersion,
             loader: inspeccion?.loader || existente.loader,
             loaderVersion: inspeccion?.loaderVersion || existente.loaderVersion,
-            iconUrl, visible: Boolean(datos?.visible), downloadUrl, hash, files, overrides
+            iconUrl, visible: Boolean(datos?.visible), downloadUrl, hash, files, overrides,
+            overridesUrl, overridesHash
         };
         const indice = instancias.findIndex(instancia => instancia.id === id);
         if (indice >= 0) instancias[indice] = entrada; else instancias.push(entrada);

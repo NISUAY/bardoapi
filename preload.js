@@ -3,6 +3,7 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 contextBridge.exposeInMainWorld('staffAPI', {
     leerInstancias() { return ipcRenderer.invoke('instancias:leer'); },
     guardarInstancia(datos) { return ipcRenderer.invoke('instancias:guardar', datos); },
+    eliminarInstancia(id) { return ipcRenderer.invoke('instancias:eliminar', id); },
     seleccionarMrpack() { return ipcRenderer.invoke('mrpack:seleccionar'); },
     inspeccionarMrpack(ruta) { return ipcRenderer.invoke('mrpack:inspeccionar', ruta); },
     rutaArchivo(file) {
