@@ -10,6 +10,14 @@
       "versionMinecraft": "26.4.1",
       "requiereMods": true,
       "cargadorMods": "fabric-loader"
+    },
+    {
+      "id": "ins_test-vanilla_1d275d",
+      "nombre": "Test (Vanilla)",
+      "activo": true,
+      "versionMinecraft": "1.21.4",
+      "requiereMods": true,
+      "cargadorMods": "fabric-loader"
     }
   ],
   "version": 1,
@@ -99,6 +107,28 @@
         "overrides/config/fancymenu/assets/integrantes/face_nisuay.png",
         "overrides/config/drippyloadingscreen/options.txt"
       ]
+    },
+    {
+      "id": "ins_test-vanilla_1d275d",
+      "nombre": "Test (Vanilla)",
+      "mcVersion": "1.21.4",
+      "loader": "fabric-loader",
+      "loaderVersion": "0.20.1",
+      "iconUrl": "",
+      "visible": true,
+      "downloadUrl": "",
+      "hash": "",
+      "files": [
+        {
+          "path": "mods/sodium-fabric-0.6.13+mc1.21.4.jar",
+          "download": "https://cdn.modrinth.com/data/AANobbMI/versions/c3YkZvne/sodium-fabric-0.6.13%2Bmc1.21.4.jar",
+          "sha1": "c881d2db971207c396b5629632437f1520c0c478",
+          "sha512": "2c72ca2ddfd27e29ff6c24fccdf6f3d80857bd1014c707017f96cb4a424f94918e53ba21d85f22e3c9171803f8d2c12c99ae857d38d8e85546cc65960b95a2f1"
+        }
+      ],
+      "overrides": [],
+      "overridesUrl": "",
+      "overridesHash": ""
     }
   ]
 }
