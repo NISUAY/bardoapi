@@ -4,14 +4,6 @@
   },
   "servidores": [
     {
-      "id": "srv_01",
-      "nombre": "Bardo Oficial",
-      "activo": true,
-      "versionMinecraft": "1.20.1",
-      "requiereMods": true,
-      "cargadorMods": "fabric"
-    },
-    {
       "id": "ins_hispaniacraft_8ced79",
       "nombre": "Hispaniacraft",
       "activo": true,
@@ -23,21 +15,6 @@
   "version": 1,
   "instancias": [
     {
-      "id": "srv_01",
-      "nombre": "Bardo Oficial",
-      "mcVersion": "1.20.1",
-      "loader": "fabric",
-      "loaderVersion": "",
-      "iconUrl": "",
-      "visible": true,
-      "downloadUrl": "",
-      "hash": "",
-      "overridesUrl": "",
-      "overridesHash": "",
-      "files": [],
-      "overrides": []
-    },
-    {
       "id": "ins_hispaniacraft_8ced79",
       "nombre": "Hispaniacraft",
       "mcVersion": "26.4.1",
@@ -47,6 +24,8 @@
       "visible": true,
       "downloadUrl": "",
       "hash": "",
+      "overridesUrl": "https://raw.githubusercontent.com/NISUAY/bardoapi/main/overrides/ins_hispaniacraft_8ced79-overrides.zip",
+      "overridesHash": "c0703b5b9fb907fc6be2330fd4d26f0a97977c051fba1d2a67b1e5e95d1403bb",
       "files": [
         {
           "path": "mods/fancymenu_fabric_3.11.3_MC_26.4.jar",
@@ -119,9 +98,7 @@
         "overrides/config/fancymenu/assets/integrantes/face_leon3lmc.png",
         "overrides/config/fancymenu/assets/integrantes/face_nisuay.png",
         "overrides/config/drippyloadingscreen/options.txt"
-      ],
-      "overridesUrl": "https://raw.githubusercontent.com/NISUAY/bardoapi/main/overrides/ins_hispaniacraft_8ced79-overrides.zip",
-      "overridesHash": "c0703b5b9fb907fc6be2330fd4d26f0a97977c051fba1d2a67b1e5e95d1403bb"
+      ]
     }
   ]
 }
